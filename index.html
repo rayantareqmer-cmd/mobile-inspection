@@ -17,26 +17,25 @@
   },
   "stations": [
     {
-      "id": "S1", "title": "المحطة 1", "type": "regular", "default": "A",
+      "id": "S1", "title": "المحطة 1", "type": "single", "default": "A",
       "options": {
-        "A": { "name": "نقطة على طريق 4174", "place": "بر", "lat": 22.745, "lng": 41.128,
-               "serves": [ { "area": "MAHD", "km": 99.5 }, { "area": "MUWAYH", "km": 98.5 } ],
-               "note": "تقع 8 كم جنوب حفر كشب. تحقق شرط 100 كم للمنطقتين، لكن الموقع في البر وما فيه خدمات." },
-        "B": { "name": "حفر كشب", "place": "مركز مأهول فيه خدمات", "lat": 22.8204864, "lng": 41.1501982,
-               "serves": [ { "area": "MAHD", "km": 97.9 }, { "area": "MUWAYH", "km": 109 } ],
-               "note": "مركز فيه خدمات: مركز إداري، ومركز صحي، ومحلات. لكن المويه تتجاوز حد 100 كم بـ 9 كم." }
+        "A": { "name": "مهد الذهب", "place": "داخل المحافظة", "tag": "لمهد الذهب فقط", "lat": 23.50074, "lng": 40.86425,
+               "serves": [ { "area": "MAHD", "km": 0 } ],
+               "note": "الوحدة تقف داخل مهد الذهب وتخدمها لحالها، لأن ما فيه محافظة أو مركز مأهول بينها وبين المويه الجديدة يحقق شرط 100 كم للطرفين." }
       }
     },
     {
-      "id": "S2", "title": "المحطة 2", "type": "regular", "default": "A",
+      "id": "S2", "title": "المحطة 2", "type": "single", "default": "A",
       "options": {
-        "A": { "name": "الصُّور", "place": "قرية على طريق 273", "lat": 20.886, "lng": 40.982,
-               "serves": [ { "area": "QIYA", "km": 30.3 }, { "area": "MAYSAN", "km": 31.8 } ],
-               "note": "قرية على طريق 273 بين قيا وميسان، وهامشها مريح." },
-        "B": { "name": "ميسان", "place": "مقر محافظة", "lat": 20.7269641, "lng": 40.8298121,
-               "serves": [ { "area": "MAYSAN", "km": 0 }, { "area": "QIYA", "km": 61.9 } ],
-               "note": "المحطة داخل مدينة ميسان، وأهالي قيا يوصلون لها بعد 61.9 كم، أي ضمن الحد." },
-        "C": { "name": "قيا", "place": "مقر مركز (محافظة الطائف)", "lat": 21.0541769, "lng": 40.9889695,
+        "A": { "name": "المويه الجديدة", "place": "داخل المحافظة", "tag": "للمويه فقط", "lat": 22.4343081, "lng": 41.745717,
+               "serves": [ { "area": "MUWAYH", "km": 0 } ],
+               "note": "الوحدة تقف داخل المويه الجديدة وتخدمها لحالها، لنفس السبب: ما فيه نقطة مأهولة مشتركة مع مهد الذهب ضمن 100 كم." }
+      }
+    },
+    {
+      "id": "S3", "title": "المحطة 3", "type": "regular", "default": "A",
+      "options": {
+        "A": { "name": "قيا", "place": "مقر مركز (محافظة الطائف)", "lat": 21.0541769, "lng": 40.9889695,
                "serves": [ { "area": "QIYA", "km": 0 }, { "area": "MAYSAN", "km": 72 } ],
                "bonus": [
                  { "name": "أبو راكة", "lat": 20.9107223, "lng": 41.1803774, "km": 44.2 },
@@ -48,28 +47,22 @@
       }
     },
     {
-      "id": "S3", "title": "المحطة 3", "type": "dedicated", "default": "A",
+      "id": "S4", "title": "المحطة 4", "type": "single", "default": "A",
       "options": {
-        "A": { "name": "العقيق", "place": "مقر محافظة (منطقة الباحة)", "lat": 20.2795444, "lng": 41.6510644,
+        "A": { "name": "العقيق", "place": "مقر محافظة (منطقة الباحة)", "tag": "للعفيرية فقط", "lat": 20.2795444, "lng": 41.6510644,
                "serves": [ { "area": "AFIR", "km": 80.5 } ],
-               "optional": [ { "area": "QIYA", "km": 157 } ],
-               "note": "مخصصة لخدمة العفيرية فقط. ومن يرغب من قيا يفحص فيها أثناء دور العفيرية، بس على 157 كم، أي فوق الحد." },
-        "B": { "name": "العويلة", "place": "مركز تابع لمحافظة رنية", "bonus": [ { "name": "الغافة", "lat": 20.952637, "lng": 42.4479016, "km": 10.5, "fixedKm": 72.8, "fixedName": "رنية" } ], "plus": "ميزة إضافية: تخدم محافظة الغافة على 10.5 كم، بدل نحو 73 كم إلى محطة الفحص الثابتة في رنية.", "lat": 21.0329882, "lng": 42.4675475,
-               "serves": [ { "area": "AFIR", "km": 81.8 } ],
-               "note": "مخصصة لخدمة العفيرية فقط، على 81.8 كم منها. ميزة إضافية: أهالي محافظة الغافة يوصلون لها بعد 10.5 كم، بدل نحو 73 كم إلى محطة الفحص الثابتة في رنية، فتوفر عليهم قرابة 62 كم." }
+               "note": "مخصصة لخدمة العفيرية، على 80.5 كم منها. العفيرية ما تجتمع مع أي منطقة من الخمس ضمن 100 كم." }
       }
     }
   ],
   "legsKm": {
-    "S1A>S2A": 312, "S1A>S2B": 316, "S1B>S2A": 323, "S1B>S2B": 327,
-    "S2A>S3A": 157, "S2B>S3A": 187, "S2A>S3B": 210, "S2B>S3B": 241, "S2C>S3A": 157, "S2C>S3B": 210, "S1A>S2C": 283, "S1B>S2C": 294,
-    "S3A>S1A": 405, "S3A>S1B": 415, "S3B>S1A": 353, "S3B>S1B": 364
+    "S1A>S2A": 198, "S2A>S3A": 263, "S3A>S4A": 157, "S4A>S1A": 504
   },
   "summary": {
     "verdicts": [
-      { "type": "ok",   "title": "قيا + ميسان", "text": "تغطيهما المحطة 2 بالمقترحين: الصُّور (قيا 30.3 / ميسان 31.8 كم)، أو مدينة ميسان (ميسان 0 / قيا 61.9 كم)، أو داخل قيا (قيا 0 / ميسان 72 كم) مع خدمة مراكز قريبة كميزة إضافية." },
-      { "type": "warn", "title": "مهد الذهب + المويه", "text": "المسافة بينهما 198 كم، فالشرط ما يتحقق إلا في نقطة في البر (مهد الذهب 99.5 / المويه 98.5 كم، بهامش 0.5 كم). أما حفر كشب ففيها خدمات، بس المويه تتجاوز الحد بـ 9 كم." },
-      { "type": "bad",  "title": "العفيرية", "text": "ما تجتمع مع أي منطقة من الخمس ضمن 100 كم، لأن أقرب منطقة لها قيا على 238 كم. عشان كذا لها محطة مخصصة بمقترحين: العقيق (80.5 كم) أو العويلة (81.8 كم)." }
+      { "type": "warn", "title": "ليش مهد الذهب والمويه الجديدة كل وحدة لحالها؟", "text": "المسافة بينهما على الطريق 198 كم، فأي نقطة تخدمهما لازم تكون تقريباً في المنتصف بالضبط. النقطة الوحيدة اللي حققت الشرط كانت على طريق 4174 في البر (مهد الذهب 99.5 / المويه 98.5 كم)، وما فيها خدمات. وأقرب مركز مأهول، حفر كشب، يبعد عن المويه 109 كم، ونمران يبعد عن مهد الذهب 115 كم. عشان كذا تقف الوحدة داخل كل محافظة وتخدمها لحالها." },
+      { "type": "ok",   "title": "ليش قيا؟", "text": "المحطة داخل قيا نفسها، وميسان على 72 كم، أي ضمن الحد. وتخدم كميزة إضافية مراكز قريبة: أبو راكة (44.2 كم)، السحن بني سعد (59.3 كم)، القريع بني مالك (98.2 كم). وكانت فيه بدائل ثانية للزوج قيا/ميسان (الصُّور ومدينة ميسان)، لكن قيا تخدم أكثر من غيرها لأنها تغطي المراكز القريبة كذلك." },
+      { "type": "bad",  "title": "ليش العقيق للعفيرية؟", "text": "العفيرية ما تجتمع مع أي منطقة من الخمس ضمن 100 كم، لأن أقرب منطقة لها قيا على 238 كم. والعقيق مقر محافظة فيها خدمات، على 80.5 كم من العفيرية، وتجي مباشرة بعد قيا على الطريق (157 كم)." }
     ],
     "matrixOrder": ["MAHD", "MUWAYH", "QIYA", "MAYSAN", "AFIR"],
     "matrix": [
@@ -91,15 +84,9 @@
       { "name": "تربة", "pair": "قيا / العفيرية", "d1": 110, "d2": 207, "status": "fail", "remark": "" },
       { "name": "نقطة (20.80، 41.56)", "pair": "قيا / العفيرية", "d1": 77.9, "d2": 161, "status": "fail", "remark": "" },
       { "name": "نقطة (20.70، 41.75)", "pair": "قيا / العفيرية", "d1": 110, "d2": 138, "status": "fail", "remark": "" },
-      { "name": "العقيق", "pair": "العفيرية / قيا", "d1": 80.5, "d2": 157, "status": "partial", "remark": "العفيرية ضمن الحد، وقيا اختيارية" },
-      { "name": "العويلة", "pair": "العفيرية", "d1": 81.8, "d2": null, "status": "partial", "remark": "للعفيرية، وتخدم الغافة كميزة إضافية" }
+      { "name": "العقيق", "pair": "العفيرية / قيا", "d1": 80.5, "d2": 157, "status": "partial", "remark": "العفيرية ضمن الحد، وقيا اختيارية" }
     ],
-    "alternatives": [
-      { "title": "المقترح أ: محطة العقيق", "text": "محطة مخصصة للعفيرية فقط، على 80.5 كم منها، وهي استثناء من شرط خدمة منطقتين." },
-      { "title": "المقترح ب: محطة العويلة", "text": "محطة مخصصة للعفيرية فقط، على 81.8 كم منها. وتقدر تخدم معها محافظة الغافة (10.5 كم)، فتقلل مسافة أهلها من نحو 73 كم إلى محطة رنية الثابتة." },
-      { "title": "نجمعها مع رنية", "text": "المسافة بين العفيرية ورنية 146 كم، فنقطة في المنتصف تكون تقريباً على 73 كم من كل طرف. هذي النقطة ما تم قياسها." },
-      { "title": "مركز ثابت أو وحدة ثانية", "text": "نخرج العفيرية من دورة الوحدة المتنقلة، ونخدمها من مركز فحص ثابت أو من وحدة متنقلة ثانية." }
-    ],
+    "alternatives": [],
     "source": "المسافات مسافة طريق من Google Maps (بالسيارة، أسرع مسار) بتاريخ 17-12-2026، مقاسة من نقطة داخل كل منطقة مستهدفة إلى المحطة، أي المسافة اللي يقطعها صاحب المركبة. الدائرة على الخريطة خط مستقيم للتوضيح فقط، والشرط المعتمد هو مسافة الطريق. ومسار الشاحنة مرسوم من OpenStreetMap (OSRM)."
   }
 }
@@ -407,12 +394,10 @@
       <summary>دليل الخريطة</summary>
       <div class="items">
         <div><i class="lg-a"></i>منطقة مستهدفة</div>
-        <div><i class="lg-s"></i>محطة (المقترح المختار)</div>
-        <div><i class="lg-g"></i>مقترح آخر (اضغط للتبديل)</div>
-        <div><i class="lg-d"></i>محطة مخصصة للعفيرية</div>
+        <div><i class="lg-s"></i>محطة تخدم محافظتين</div>
+        <div><i class="lg-d"></i>محطة تخدم محافظة واحدة</div>
         <div><i class="lg-r"></i>مسار دورة الوحدة</div>
-        <div><i class="lg-o"></i>خدمة اختيارية تتجاوز 100 كم</div>
-        <div><i class="lg-b"></i>ميزة إضافية (تظهر مع مقترحات معينة)</div>
+        <div><i class="lg-b"></i>مركز إضافي تخدمه محطة قيا</div>
       </div>
     </details>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -447,7 +432,7 @@
   const opt = s => s.options[sel[s.id]];
   const LET = { A:'أ', B:'ب', C:'ج' };
   const fmt = n => n == null ? '—' : (Number.isInteger(n) ? n : n.toFixed(1));
-  const colorOf = s => s.type === 'dedicated' ? '#8d5316' : '#065343';
+  const colorOf = s => (s.type === 'dedicated' || s.type === 'single') ? '#8d5316' : '#065343';
   const kmTxt = x => x.km === 0 ? 'داخل المدينة' : fmt(x.km) + ' كم';
   const $ = id => document.getElementById(id);
 
@@ -535,7 +520,7 @@
         <div class="u-tot"><span>الإجمالي المقطوع</span><span><b id="udone">0</b> من <span id="utot">0</span> كم</span></div>
         <div class="hint">اسحب الشاحنة بالماوس على مسار الخطة، أو اضغط تشغيل</div>
       </div>` + `<div class="sec-h">المحطات — اضغط على البطاقة لتقريب الخريطة</div>` + D.stations.map(s => {
-      const o = opt(s), keys = Object.keys(s.options), ded = s.type === 'dedicated';
+      const o = opt(s), keys = Object.keys(s.options), ded = s.type === 'dedicated' || s.type === 'single';
       const seg = keys.length > 1 ? `<div class="seg" data-k="${sel[s.id]}" style="--n:${keys.length}"><span class="thumb"></span>${keys.map(k => `<button data-s="${s.id}" data-k="${k}" class="${sel[s.id]===k?'on':''}" aria-pressed="${sel[s.id]===k}">المقترح ${LET[k]}<small>${s.options[k].name}</small></button>`).join('')}</div>` : '';
       const allOk = o.serves.every(x => x.km <= MAX);
       const tag = ded ? `<span class="tag t-ded">${o.tag || 'للعفيرية فقط'}</span>` : (allOk ? '<span class="tag t-ok">ضمن 100 كم</span>' : '<span class="tag t-bad">يتجاوز 100 كم</span>');
@@ -565,7 +550,7 @@
   }
 
   /* ---------------- route & truck ---------------- */
-  let seq = [], legs = [], path = [], stopIdx = [], cum = [];
+  let N = 0, seq = [], legs = [], path = [], stopIdx = [], cum = [];
   const truckSvg = `<svg width="44" height="30" viewBox="0 0 44 30" xmlns="http://www.w3.org/2000/svg">
     <rect x="1" y="5" width="26" height="16" rx="3" fill="#065343"/><rect x="3.5" y="7.5" width="21" height="11" rx="2" fill="#0a7a55"/>
     <path d="M7 13h13M13.5 9.5v7" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".9"/>
@@ -595,10 +580,10 @@
 
   function buildRoute(){
     const st = D.stations.map(s => ({ s, k: sel[s.id], o: opt(s) }));
-    seq = [st[0], st[1], st[2], st[0]];
-    legs = [0,1,2].map(i => D.legsKm[seq[i].s.id + seq[i].k + '>' + seq[i+1].s.id + seq[i+1].k]);
+    N = st.length; seq = [...st, st[0]];
+    legs = st.map((_, i) => D.legsKm[seq[i].s.id + seq[i].k + '>' + seq[i+1].s.id + seq[i+1].k]);
     countTo($('loopkm'), total()); $('utot').textContent = total();
-    path = seq.map(x => [x.o.lat, x.o.lng]); stopIdx = [0,1,2,3];
+    path = seq.map(x => [x.o.lat, x.o.lng]); stopIdx = seq.map((_, i) => i);
     drawRouteLine(path);
     reset();
     const my = ++reqId;
@@ -608,14 +593,14 @@
         const R = j.routes[0], c = R.geometry.coordinates.map(p => [p[1], p[0]]);
         // split the geometry by leg distances
         const idx = [0]; let acc = 0, li = 0, target = R.legs[0].distance;
-        for (let i = 1; i < c.length && li < 2; i++){ acc += map.distance(c[i-1], c[i]); if (acc >= target){ idx.push(i); li++; target += R.legs[li].distance; } }
-        while (idx.length < 3) idx.push(c.length - 1); idx.push(c.length - 1);
+        for (let i = 1; i < c.length && li < N - 1; i++){ acc += map.distance(c[i-1], c[i]); if (acc >= target){ idx.push(i); li++; target += R.legs[li].distance; } }
+        while (idx.length < N) idx.push(c.length - 1); idx.push(c.length - 1);
         path = c; stopIdx = idx; drawRouteLine(c); reset();
       }).catch(() => {});
   }
 
-  const name = i => seq[i % 3].o.name;
-  const short = i => seq[i % 3].s.title;
+  const name = i => seq[i % N].o.name;
+  const short = i => seq[i % N].s.title;
   const total = () => legs.reduce((a,b) => a+b, 0);
   let prog = 0, playing = false, last = null, dwell = 0, next = 1, legT = 0, speed = 1;
   const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
@@ -642,8 +627,8 @@
     legT += dt; const t = Math.min(1, legT / legDur(next));
     prog = st + ease(t) * (en - st); place(prog);
     if (t >= 1){
-      arrive(next % 3); dwell = .9 / speed; next++; legT = 0;
-      if (next > 3){ stop(); return; }
+      arrive(next % N); dwell = .9 / speed; next++; legT = 0;
+      if (next > N){ stop(); return; }
     }
     requestAnimationFrame(frame);
   }
@@ -655,13 +640,13 @@
     const b = $('play'); b.querySelector('.ic').textContent = on ? '❚❚' : '▶'; b.querySelector('.lbl').textContent = on ? 'إيقاف' : 'تشغيل';
     const el = tEl(); if (el) el.classList.toggle('moving', on);
   }
-  function start(){ if (next > 3) reset(); if (playing) return; playing = true; setPlayUI(true); requestAnimationFrame(frame); }
+  function start(){ if (next > N) reset(); if (playing) return; playing = true; setPlayUI(true); requestAnimationFrame(frame); }
   function stop(){ playing = false; setPlayUI(false); }
   function reset(){ stop(); prog = 0; dwell = 0; next = 1; legT = 0; last = null; computeCum(); place(0); }
 
   /* status: where the unit is + km travelled */
   function statusAt(m){
-    let i = 1; while (i < 3 && m > cum[stopIdx[i]] + 1) i++;
+    let i = 1; while (i < N && m > cum[stopIdx[i]] + 1) i++;
     const st = cum[stopIdx[i-1]], en = cum[stopIdx[i]];
     const f = en > st ? Math.min(1, Math.max(0, (m - st) / (en - st))) : 1;
     const before = legs.slice(0, i-1).reduce((a,b) => a+b, 0);
@@ -673,7 +658,7 @@
     const S = statusAt(m), T = total();
     let tip, txt;
     if (S.at !== null){
-      const atStart = S.at === 0 && S.done === 0, end = S.at === 3;
+      const atStart = S.at === 0 && S.done === 0, end = S.at === N;
       tip = end ? `اكتملت الدورة · ${T} كم` : (atStart ? 'البداية: ' : 'عند: ') + name(S.at);
       txt = end ? `<b>اكتملت الدورة</b> ورجعت الوحدة إلى ${name(0)}` : `<b>${atStart ? 'في نقطة البداية' : 'متوقفة في'}</b> ${short(S.at)} — ${name(S.at)}`;
     } else {
@@ -683,21 +668,21 @@
     truck.setTooltipContent(tip);
     const el = $('ustat'); if (el) el.innerHTML = txt;
     const d = $('udone'); if (d) d.textContent = S.done;
-    const stp = $('ustep'); if (stp) stp.textContent = S.at === 3 ? 'اكتملت' : `المرحلة ${S.i} من 3`;
+    const stp = $('ustep'); if (stp) stp.textContent = S.at === N ? 'اكتملت' : `المرحلة ${S.i} من ${N}`;
     // stepper
     const sp = $('stepper');
     if (sp){
-      const labels = [1,2,3,1].map(n => n);
-      const parts = []; for (let k = 0; k < 4; k++){
+      const labels = seq.map((_, k) => (k % N) + 1);
+      const parts = []; for (let k = 0; k <= N; k++){
         const doneDot = k < S.i || (S.at !== null && k <= S.at) || (k === 0);
         const now = S.at === k || (S.at === null && k === S.i - 1);
         parts.push(`<span class="dot ${doneDot?'done':''} ${now?'now':''}">${labels[k]}</span>`);
-        if (k < 3){ const w = k < S.i - 1 ? 100 : (k === S.i - 1 ? S.f * 100 : 0); parts.push(`<span class="ln"><i style="width:${w}%"></i></span>`); }
+        if (k < N){ const w = k < S.i - 1 ? 100 : (k === S.i - 1 ? S.f * 100 : 0); parts.push(`<span class="ln"><i style="width:${w}%"></i></span>`); }
       }
       sp.innerHTML = parts.join('');
     }
     // highlight the station card the unit is at / heading to
-    const target = S.at !== null ? S.at % 3 : S.i % 3;
+    const target = S.at !== null ? S.at % N : S.i % N;
     const id = seq[target] && seq[target].s.id;
     document.querySelectorAll('.card').forEach(c => c.classList.toggle('live', c.dataset.s === id));
   }
@@ -718,7 +703,7 @@
   truck.on('drag', e => { const b_ = snap(e.target.getLatLng()); prog = b_.m; truck.setLatLng(b_.ll); face(prog); showStatus(prog); });
   truck.on('dragend', () => {
     const S = statusAt(prog);
-    if (S.at !== null && S.at > 0){ prog = cum[stopIdx[S.at]]; next = S.at + 1; legT = 0; arrive(S.at % 3); }
+    if (S.at !== null && S.at > 0){ prog = cum[stopIdx[S.at]]; next = S.at + 1; legT = 0; arrive(S.at % N); }
     else if (S.at === 0){ prog = 0; next = 1; legT = 0; }
     else { next = S.i; legT = invEase(S.f) * legDur(next); }
     place(prog);
@@ -764,7 +749,6 @@
       ['🧭', 'الخلاصة', verdicts, true],
       ['📏', 'مصفوفة مسافات الطريق (كم)', mx, false],
       ['🔎', 'المرشحات اللي تم تقييمها', cand, false],
-      ['🔀', 'بدائل العفيرية', alts, false],
       ['ℹ️', 'المصدر والمنهجية', `<div class="note">${SUM.source}</div><div class="kbd">اختصارات: <kbd>مسافة</kbd> تشغيل/إيقاف · <kbd>R</kbd> إعادة · <kbd>S</kbd> الملخصات · <kbd>Esc</kbd> إغلاق</div>`, false]
     ];
     $('drawerBody').innerHTML = sections.map(([i, t, b, o]) => `<div class="acc ${o?'open':''}"><button aria-expanded="${o}"><span>${i}</span>${t}<span class="chev">▾</span></button><div class="body"><div><div class="inner">${b}</div></div></div></div>`).join('');
