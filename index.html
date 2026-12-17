@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<!-- =====================================================================
+     بيانات الخطة: عدّل الإحداثيات والمسافات والملخصات من هنا
+     المسافات مسافات طريق فعلية من Google Maps (بالسيارة، أسرع مسار)، وقيست بتاريخ 2026-12-17
+     ===================================================================== -->
+<script type="application/json" id="plan-data">
+{
+  "maxKm": 100,
+  "areas": {
+    "MAHD":   { "name": "مهد الذهب",      "lat": 23.50074,   "lng": 40.86425 },
+    "MUWAYH": { "name": "المويه الجديدة", "lat": 22.4343081, "lng": 41.745717 },
+    "QIYA":   { "name": "قيا",            "lat": 21.0541769, "lng": 40.9889695 },
+    "MAYSAN": { "name": "ميسان",          "lat": 20.7269641, "lng": 40.8298121 },
+    "AFIR":   { "name": "العفيرية",       "lat": 20.5514157, "lng": 42.1375086 }
+  },
+  "stations": [
+    {
+      "id": "S1", "title": "المحطة 1", "type": "regular", "default": "A",
+      "options": {
+        "A": { "name": "نقطة على طريق 4174", "place": "بر", "lat": 22.745, "lng": 41.128,
+               "serves": [ { "area": "MAHD", "km": 99.5 }, { "area": "MUWAYH", "km": 98.5 } ],
+               "note": "تقع 8 كم جنوب حفر كشب. تحقق شرط 100 كم للمنطقتين، لكن الموقع في البر وما فيه خدمات." },
+        "B": { "name": "حفر كشب", "place": "مركز مأهول فيه خدمات", "lat": 22.8204864, "lng": 41.1501982,
+               "serves": [ { "area": "MAHD", "km": 97.9 }, { "area": "MUWAYH", "km": 109 } ],
+               "note": "مركز فيه خدمات: مركز إداري، ومركز صحي، ومحلات. لكن المويه تتجاوز حد 100 كم بـ 9 كم." }
+      }
+    },
+    {
+      "id": "S2", "title": "المحطة 2", "type": "regular", "default": "A",
+      "options": {
+        "A": { "name": "الصُّور", "place": "قرية على طريق 273", "lat": 20.886, "lng": 40.982,
+               "serves": [ { "area": "QIYA", "km": 30.3 }, { "area": "MAYSAN", "km": 31.8 } ],
+               "note": "قرية على طريق 273 بين قيا وميسان، وهامشها مريح." },
+        "B": { "name": "ميسان", "place": "مقر محافظة", "lat": 20.7269641, "lng": 40.8298121,
+               "serves": [ { "area": "MAYSAN", "km": 0 }, { "area": "QIYA", "km": 61.9 } ],
+               "note": "المحطة داخل مدينة ميسان، وأهالي قيا يوصلون لها بعد 61.9 كم، أي ضمن الحد." },
+        "C": { "name": "قيا", "place": "مقر مركز (محافظة الطائف)", "lat": 21.0541769, "lng": 40.9889695,
+               "serves": [ { "area": "QIYA", "km": 0 }, { "area": "MAYSAN", "km": 72 } ],
+               "bonus": [
+                 { "name": "أبو راكة", "lat": 20.9107223, "lng": 41.1803774, "km": 44.2 },
+                 { "name": "السحن (بني سعد)", "lat": 20.9475788, "lng": 40.8095699, "km": 59.3 },
+                 { "name": "القريع (بني مالك)", "lat": 20.4628367, "lng": 41.0721604, "km": 98.2 }
+               ],
+               "plus": "ميزة إضافية: تقدر تخدم مراكز قريبة من قيا: أبو راكة (44.2 كم)، السحن بني سعد (59.3 كم)، القريع بني مالك (98.2 كم).",
+               "note": "المحطة داخل قيا، وأهالي ميسان يوصلون لها بعد 72 كم، أي ضمن الحد. وتخدم كميزة إضافية مراكز قريبة من قيا." }
+      }
+    },
+    {
+      "id": "S3", "title": "المحطة 3", "type": "dedicated", "default": "A",
+      "options": {
+        "A": { "name": "العقيق", "place": "مقر محافظة (منطقة الباحة)", "lat": 20.2795444, "lng": 41.6510644,
+               "serves": [ { "area": "AFIR", "km": 80.5 } ],
+               "optional": [ { "area": "QIYA", "km": 157 } ],
+               "note": "مخصصة لخدمة العفيرية فقط. ومن يرغب من قيا يفحص فيها أثناء دور العفيرية، بس على 157 كم، أي فوق الحد." },
+        "B": { "name": "العويلة", "place": "مركز تابع لمحافظة رنية", "bonus": [ { "name": "الغافة", "lat": 20.952637, "lng": 42.4479016, "km": 10.5, "fixedKm": 72.8, "fixedName": "رنية" } ], "plus": "ميزة إضافية: تخدم محافظة الغافة على 10.5 كم، بدل نحو 73 كم إلى محطة الفحص الثابتة في رنية.", "lat": 21.0329882, "lng": 42.4675475,
+               "serves": [ { "area": "AFIR", "km": 81.8 } ],
+               "note": "مخصصة لخدمة العفيرية فقط، على 81.8 كم منها. ميزة إضافية: أهالي محافظة الغافة يوصلون لها بعد 10.5 كم، بدل نحو 73 كم إلى محطة الفحص الثابتة في رنية، فتوفر عليهم قرابة 62 كم." }
+      }
+    }
+  ],
+  "legsKm": {
+    "S1A>S2A": 312, "S1A>S2B": 316, "S1B>S2A": 323, "S1B>S2B": 327,
+    "S2A>S3A": 157, "S2B>S3A": 187, "S2A>S3B": 210, "S2B>S3B": 241, "S2C>S3A": 157, "S2C>S3B": 210, "S1A>S2C": 283, "S1B>S2C": 294,
+    "S3A>S1A": 405, "S3A>S1B": 415, "S3B>S1A": 353, "S3B>S1B": 364
+  },
+  "summary": {
+    "verdicts": [
+      { "type": "ok",   "title": "قيا + ميسان", "text": "تغطيهما المحطة 2 بالمقترحين: الصُّور (قيا 30.3 / ميسان 31.8 كم)، أو مدينة ميسان (ميسان 0 / قيا 61.9 كم)، أو داخل قيا (قيا 0 / ميسان 72 كم) مع خدمة مراكز قريبة كميزة إضافية." },
+      { "type": "warn", "title": "مهد الذهب + المويه", "text": "المسافة بينهما 198 كم، فالشرط ما يتحقق إلا في نقطة في البر (مهد الذهب 99.5 / المويه 98.5 كم، بهامش 0.5 كم). أما حفر كشب ففيها خدمات، بس المويه تتجاوز الحد بـ 9 كم." },
+      { "type": "bad",  "title": "العفيرية", "text": "ما تجتمع مع أي منطقة من الخمس ضمن 100 كم، لأن أقرب منطقة لها قيا على 238 كم. عشان كذا لها محطة مخصصة بمقترحين: العقيق (80.5 كم) أو العويلة (81.8 كم)." }
+    ],
+    "matrixOrder": ["MAHD", "MUWAYH", "QIYA", "MAYSAN", "AFIR"],
+    "matrix": [
+      [0,   198, 371, 404, 539],
+      [198, 0,   263, 297, 388],
+      [371, 263, 0,   62,  238],
+      [404, 297, 62,  0,   269],
+      [539, 388, 238, 269, 0  ]
+    ],
+    "candidates": [
+      { "name": "نقطة طريق 4174", "pair": "مهد الذهب / المويه", "d1": 99.5, "d2": 98.5, "status": "pass", "remark": "تنجح، بس في البر" },
+      { "name": "حفر كشب", "pair": "مهد الذهب / المويه", "d1": 97.9, "d2": 109, "status": "partial", "remark": "المويه تتجاوز الحد بـ 9 كم" },
+      { "name": "نمران", "pair": "مهد الذهب / المويه", "d1": 115, "d2": 83.6, "status": "fail", "remark": "مهد الذهب تتجاوز الحد بـ 15 كم" },
+      { "name": "مران (القرية)", "pair": "مهد الذهب / المويه", "d1": 142, "d2": null, "status": "fail", "remark": "" },
+      { "name": "الزربان", "pair": "—", "d1": null, "d2": null, "status": "na", "remark": "ما لقيتها Google Maps في هذا الممر" },
+      { "name": "الصُّور", "pair": "قيا / ميسان", "d1": 30.3, "d2": 31.8, "status": "pass", "remark": "" },
+      { "name": "ميسان (المدينة)", "pair": "ميسان / قيا", "d1": 0, "d2": 61.9, "status": "pass", "remark": "" },
+      { "name": "قيا (المدينة)", "pair": "قيا / ميسان", "d1": 0, "d2": 72, "status": "pass", "remark": "وتخدم أبو راكة والسحن والقريع كميزة إضافية" },
+      { "name": "تربة", "pair": "قيا / العفيرية", "d1": 110, "d2": 207, "status": "fail", "remark": "" },
+      { "name": "نقطة (20.80، 41.56)", "pair": "قيا / العفيرية", "d1": 77.9, "d2": 161, "status": "fail", "remark": "" },
+      { "name": "نقطة (20.70، 41.75)", "pair": "قيا / العفيرية", "d1": 110, "d2": 138, "status": "fail", "remark": "" },
+      { "name": "العقيق", "pair": "العفيرية / قيا", "d1": 80.5, "d2": 157, "status": "partial", "remark": "العفيرية ضمن الحد، وقيا اختيارية" },
+      { "name": "العويلة", "pair": "العفيرية", "d1": 81.8, "d2": null, "status": "partial", "remark": "للعفيرية، وتخدم الغافة كميزة إضافية" }
+    ],
+    "alternatives": [
+      { "title": "المقترح أ: محطة العقيق", "text": "محطة مخصصة للعفيرية فقط، على 80.5 كم منها، وهي استثناء من شرط خدمة منطقتين." },
+      { "title": "المقترح ب: محطة العويلة", "text": "محطة مخصصة للعفيرية فقط، على 81.8 كم منها. وتقدر تخدم معها محافظة الغافة (10.5 كم)، فتقلل مسافة أهلها من نحو 73 كم إلى محطة رنية الثابتة." },
+      { "title": "نجمعها مع رنية", "text": "المسافة بين العفيرية ورنية 146 كم، فنقطة في المنتصف تكون تقريباً على 73 كم من كل طرف. هذي النقطة ما تم قياسها." },
+      { "title": "مركز ثابت أو وحدة ثانية", "text": "نخرج العفيرية من دورة الوحدة المتنقلة، ونخدمها من مركز فحص ثابت أو من وحدة متنقلة ثانية." }
+    ],
+    "source": "المسافات مسافة طريق من Google Maps (بالسيارة، أسرع مسار) بتاريخ 17-12-2026، مقاسة من نقطة داخل كل منطقة مستهدفة إلى المحطة، أي المسافة اللي يقطعها صاحب المركبة. الدائرة على الخريطة خط مستقيم للتوضيح فقط، والشرط المعتمد هو مسافة الطريق. ومسار الشاحنة مرسوم من OpenStreetMap (OSRM)."
+  }
+}
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#065343">
+<title>خطة تشغيل وحدة الفحص الفني الدوري المتنقلة</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ============ Design tokens ============ */
+  :root{
+    /* identity: SASO logo + reference page */
+    --brand:#065343; --brand-2:#0a7a55; --brand-soft:#dff0eb; --brand-tint:#f2f8f6;
+    --logo-green:#529c44; --logo-teal:#0096b6; --logo-brown:#8d5316;
+    /* semantic */
+    --ok:#0a7a55; --ok-soft:#e1f2ea; --warn:#b7791f; --warn-soft:#fdf3e1; --bad:#c0392b; --bad-soft:#fdecea;
+    --ded:#8d5316; --ded-soft:#f6ebe0; --area:#0096b6;
+    /* neutrals */
+    --ink:#1f3347; --ink-2:#3c5060; --muted:#62737f; --line:#dde7e3; --bg:#eef5f3; --card:#ffffff;
+    /* shape & motion */
+    --r-lg:16px; --r-md:12px; --r-sm:8px;
+    --sh-1:0 1px 2px rgba(6,83,67,.06),0 2px 8px rgba(6,83,67,.06);
+    --sh-2:0 10px 30px rgba(6,83,67,.16);
+    --ease-out:cubic-bezier(.22,1,.36,1); --ease-io:cubic-bezier(.65,0,.35,1);
+    --t-fast:160ms; --t-med:280ms; --t-slow:520ms;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;font-family:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+  button{font-family:inherit}
+  :focus-visible{outline:3px solid rgba(0,150,182,.45);outline-offset:2px;border-radius:6px}
+
+  .app{display:grid;grid-template-columns:380px 1fr;grid-template-rows:auto 1fr auto;height:100vh;height:100dvh}
+
+  /* ============ Header ============ */
+  header{grid-column:1/-1;position:relative;background:#fff;display:flex;align-items:center;gap:18px;padding:10px 22px 12px;z-index:1100;animation:fadeDown var(--t-slow) var(--ease-out) both}
+  header::after{content:"";position:absolute;inset:auto 0 0 0;height:5px;background:linear-gradient(90deg,var(--logo-brown) 0 12%,var(--logo-teal) 12% 30%,var(--logo-green) 30% 48%,var(--brand) 48% 100%)}
+  .org{display:flex;align-items:center;gap:14px;min-width:0}
+  .org img{height:52px;width:auto;display:block}
+  .org .sep{width:1px;height:40px;background:var(--line)}
+  .org .txt{line-height:1.35}
+  .org .txt b{display:block;font-size:15px;color:var(--brand)}
+  .org .txt span{font-size:12px;color:var(--muted)}
+  .ttl{flex:1;text-align:center;min-width:0}
+  .ttl h1{margin:0;font-size:20px;font-weight:700;color:var(--brand);letter-spacing:-.2px}
+  .ttl p{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
+  .btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--brand-soft);color:var(--brand);font-weight:600;font-size:13.5px;padding:9px 14px;border-radius:var(--r-md);cursor:pointer;transition:background var(--t-fast),color var(--t-fast),transform var(--t-fast),box-shadow var(--t-fast)}
+  .btn:hover{background:#d2eae3}
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+  .btn.primary:hover{background:#08654f}
+  .btn[aria-expanded="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .btn .ic{font-size:15px;line-height:1}
+
+  /* ============ Side panel ============ */
+  aside.panel{background:linear-gradient(180deg,var(--brand-tint),#fff 40%);border-left:1px solid var(--line);overflow-y:auto;padding:16px;scrollbar-width:thin}
+  .sec-h{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.2px;margin:2px 4px 10px}
+  .card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:14px;margin-bottom:12px;box-shadow:var(--sh-1);cursor:pointer;
+        transition:transform var(--t-med) var(--ease-out),box-shadow var(--t-med),border-color var(--t-med);animation:rise var(--t-slow) var(--ease-out) both}
+  .card:hover{transform:translateY(-2px);box-shadow:var(--sh-2)}
+  .card.live{border-color:var(--brand);box-shadow:0 0 0 3px rgba(6,83,67,.12),var(--sh-1)}
+  .card.live::before{content:"";position:absolute;inset-block:14px;inset-inline-start:-1px;width:4px;border-radius:4px;background:var(--brand)}
+  .card.ded.live{border-color:var(--ded);box-shadow:0 0 0 3px rgba(141,83,22,.14),var(--sh-1)} .card.ded.live::before{background:var(--ded)}
+  .card h3{margin:0;font-size:15.5px;color:var(--brand);display:flex;align-items:center;gap:9px}
+  .card.ded h3{color:var(--ded)}
+  .gem{width:13px;height:13px;transform:rotate(45deg);border-radius:3px;background:var(--brand);flex:none}
+  .card.ded .gem{background:var(--ded)}
+  .tag{margin-inline-start:auto;font-size:11px;font-weight:700;border-radius:20px;padding:3px 9px;white-space:nowrap;transition:background var(--t-med),color var(--t-med)}
+  .t-ok{background:var(--ok-soft);color:var(--ok)} .t-bad{background:var(--bad-soft);color:var(--bad)} .t-ded{background:var(--ded-soft);color:var(--ded)}
+
+  .seg{position:relative;display:grid;grid-template-columns:repeat(var(--n,2),1fr);gap:0;margin:12px 0 10px;background:var(--brand-soft);border-radius:var(--r-md);padding:4px}
+  .seg .thumb{position:absolute;top:4px;bottom:4px;width:calc((100% - 8px) / var(--n,2));border-radius:9px;background:var(--brand);box-shadow:0 2px 8px rgba(6,83,67,.3);transition:inset-inline-start var(--t-med) var(--ease-out);inset-inline-start:4px}
+  .seg[data-k="B"] .thumb{inset-inline-start:calc(4px + (100% - 8px) / var(--n,2))}
+  .seg[data-k="C"] .thumb{inset-inline-start:calc(4px + 2 * (100% - 8px) / var(--n,2))}
+  .seg button{position:relative;z-index:1;border:0;background:transparent;color:var(--ink-2);font-size:12.5px;font-weight:600;padding:7px 6px;border-radius:9px;cursor:pointer;line-height:1.35;transition:color var(--t-med)}
+  .seg button small{display:block;font-weight:500;font-size:11px;opacity:.85}
+  .seg button.on{color:#fff}
+  .place{font-size:12px;color:var(--muted);margin:2px 2px 6px}
+  .rows{margin:0;padding:0;list-style:none}
+  .rows li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 2px;border-top:1px dashed var(--line);font-size:13.5px}
+  .rows li:first-child{border-top:0}
+  .rows .nm{display:flex;align-items:center;gap:7px}
+  .rows .nm::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--area);flex:none}
+  .km{font-weight:700;font-variant-numeric:tabular-nums;display:inline-flex;align-items:center;gap:6px}
+  .km .ico{width:18px;height:18px;border-radius:50%;display:inline-grid;place-items:center;font-size:11px;color:#fff}
+  .ok{color:var(--ok)} .ok .ico{background:var(--ok)} .bad{color:var(--bad)} .bad .ico{background:var(--bad)}
+  .opt{color:var(--bad);font-size:11px;font-weight:600;background:var(--bad-soft);border-radius:10px;padding:1px 7px}
+  .meter{height:5px;border-radius:4px;background:#edf2f0;overflow:hidden;margin-top:4px}
+  .meter i{display:block;height:100%;border-radius:4px;transition:width var(--t-slow) var(--ease-out)}
+
+  /* unit (truck) card */
+  .unit{background:linear-gradient(135deg,var(--brand),#0b6b55);color:#fff;border-radius:var(--r-lg);padding:14px;margin-bottom:12px;box-shadow:var(--sh-2);animation:rise var(--t-slow) var(--ease-out) both}
+  .unit .u-h{display:flex;align-items:center;justify-content:space-between;font-weight:700;margin-bottom:8px}
+  .unit .u-h small{font-weight:500;opacity:.8;font-size:11.5px}
+  .unit #ustat{font-size:13px;line-height:1.75;min-height:46px}
+  .unit #ustat b{color:#fff}
+  .stepper{display:flex;align-items:center;margin:12px 2px 6px}
+  .stepper .dot{position:relative;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.35);display:grid;place-items:center;font-size:11px;font-weight:700;transition:all var(--t-med) var(--ease-out);flex:none}
+  .stepper .dot.done{background:#fff;color:var(--brand);border-color:#fff}
+  .stepper .dot.now{transform:scale(1.15);box-shadow:0 0 0 4px rgba(255,255,255,.25)}
+  .stepper .ln{flex:1;height:4px;margin:0 4px;border-radius:3px;background:rgba(255,255,255,.2);overflow:hidden}
+  .stepper .ln i{display:block;height:100%;width:0;background:#fff;border-radius:3px}
+  .unit .u-tot{display:flex;justify-content:space-between;font-size:12.5px;opacity:.9;margin-top:6px}
+  .unit .hint{font-size:11.5px;opacity:.75;margin-top:8px}
+  .loop{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:12px 14px;box-shadow:var(--sh-1);animation:rise var(--t-slow) var(--ease-out) both}
+  .loop span{font-size:13px;color:var(--muted)}
+  .loop b{font-size:22px;color:var(--brand);font-variant-numeric:tabular-nums}
+  .loop b small{font-size:13px;color:var(--muted);font-weight:500}
+
+  /* ============ Map ============ */
+  .mapwrap{position:relative;overflow:hidden}
+  #map{position:absolute;inset:0;background:#e9efed}
+  .leaflet-container{direction:ltr;font-family:inherit}
+  .leaflet-tile-pane{filter:saturate(.55) contrast(.96) brightness(1.04)}
+  .leaflet-tooltip,.leaflet-popup-content,.m-lbl{direction:rtl}
+  .leaflet-control-zoom{border:0!important;box-shadow:var(--sh-1)!important;border-radius:var(--r-md)!important;overflow:hidden}
+  .leaflet-control-zoom a{color:var(--brand)!important}
+
+  .m-area,.m-st{display:flex;flex-direction:column;align-items:center}
+  .m-bonus{display:flex;flex-direction:row;align-items:center;gap:5px;direction:ltr}
+  .m-area .dot{width:16px;height:16px;border-radius:50%;background:var(--area);border:3px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.3)}
+  .m-area.extra .dot{background:#fff;border:3px solid var(--area)}
+  .m-area.extra .m-lbl small{color:var(--muted);font-weight:500}
+  .rows .nm.ex::before{background:#fff;border:2px solid var(--area);width:6px;height:6px}
+  .m-bonus{position:relative;cursor:pointer}
+  .m-bonus .dot{width:18px;height:18px;border-radius:50%;background:#fff;border:2px dashed #0096b6;color:#0096b6;font:700 13px/14px system-ui;text-align:center;box-shadow:0 1px 5px rgba(0,0,0,.25);animation:bpop .35s ease-out}
+  .m-bonus .m-lbl{margin-top:0;color:#035e72;text-align:right;border-color:#9fd8e5;direction:rtl}
+  .m-bonus .m-lbl small{display:block;font-size:10px;font-weight:600;color:#0096b6}
+  .leaflet-tooltip.dist.bonus{color:#035e72;border-color:#9fd8e5}
+  @keyframes bpop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+  .lg-b{width:12px;height:12px;border-radius:50%;background:#fff;border:2px dashed #0096b6}
+  .z-lo .m-bonus .m-lbl{display:none}
+  .z-lo .m-bonus:hover .m-lbl{display:block;position:absolute;left:22px;top:-4px}
+  .plus{margin-top:10px;padding:8px 10px;border-radius:10px;background:#e3f4f8;color:#035e72;font-size:12.5px;line-height:1.6}
+  .xtra{font-size:10.5px;font-weight:600;color:var(--area);background:#e3f4f8;border-radius:10px;padding:1px 6px}
+  .lg-e{width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--area)}
+  .m-lbl{margin-top:4px;background:rgba(255,255,255,.96);border:1px solid var(--line);padding:2px 8px;border-radius:6px;font-size:11.5px;font-weight:600;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+  .m-st{cursor:pointer}
+  .m-st .dia{position:relative;width:26px;height:26px;transform:rotate(45deg);border:3px solid #fff;border-radius:5px;box-shadow:0 2px 10px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;transition:transform var(--t-med) var(--ease-out);animation:pop var(--t-slow) var(--ease-out) both}
+  .m-st .dia span{transform:rotate(-45deg);color:#fff;font-size:12px;font-weight:700}
+  .m-st:hover .dia{transform:rotate(45deg) scale(1.15)}
+  .m-st .dia::after{content:"";position:absolute;inset:-9px;border-radius:9px;border:2px solid currentColor;opacity:0;animation:ring 2.6s var(--ease-out) infinite}
+  .m-st.arrive .dia{animation:arrive .9s var(--ease-out)}
+  .m-st.ghost .dia{background:#fff!important;border:2px dashed #8a9aa4;box-shadow:none;width:20px;height:20px;animation:fadeIn var(--t-slow) both}
+  .m-st.ghost .dia::after{display:none}
+  .m-st.ghost .dia span{color:#8a9aa4}
+  .m-st.ghost .m-lbl{color:#7a8a96;font-weight:500;background:rgba(255,255,255,.85)}
+  .m-st.ghost:hover .dia{border-color:var(--brand)} .m-st.ghost:hover .m-lbl{color:var(--brand)}
+
+  .dist{background:#fff;border:1px solid var(--line);font-weight:700;font-size:12px;padding:2px 8px;border-radius:20px;box-shadow:0 1px 4px rgba(0,0,0,.12);animation:fadeIn var(--t-slow) .15s both}
+  .dist.leaflet-tooltip::before{display:none}
+  .dist.bad{color:var(--bad);border-color:#f3c4bf;background:#fff8f7}
+  .route-path{stroke-linecap:round;stroke-linejoin:round}
+  .flow{animation:flow 1.4s linear infinite}
+
+  .truck-ico{cursor:grab}
+  .leaflet-marker-dragging.truck-ico{cursor:grabbing}
+  .truck{width:44px;height:30px;transition:transform var(--t-med) var(--ease-out)}
+  .truck.flip{transform:scaleX(-1)}
+  .truck svg{display:block;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+  .truck.moving svg{animation:bob .5s ease-in-out infinite alternate}
+  .leaflet-marker-dragging .truck{transform:scale(1.15)}
+  .truck-tip{background:var(--ink);color:#fff;border:0;font-weight:700;font-size:12px;padding:4px 9px;border-radius:8px;box-shadow:var(--sh-2)}
+  .truck-tip.leaflet-tooltip-top::before{border-top-color:var(--ink)}
+
+  .leaflet-popup-content-wrapper{border-radius:var(--r-md);box-shadow:var(--sh-2)}
+  .leaflet-popup-content{font-family:inherit;margin:14px 16px;min-width:230px;line-height:1.75}
+  .pop h4{margin:0 0 2px;color:var(--brand);font-size:14.5px}
+  .pop .pl{font-size:12px;color:var(--muted);margin-bottom:6px}
+  .pop .r{display:flex;justify-content:space-between;gap:12px;font-size:13px;border-top:1px dashed var(--line);padding:5px 0}
+  .pop p{margin:8px 0 0;font-size:12.5px;color:var(--ink-2);background:var(--brand-tint);border-radius:8px;padding:8px 10px}
+
+  /* floating controls */
+  .controls{position:absolute;z-index:1000;bottom:20px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh-2);padding:6px;animation:riseC var(--t-slow) .2s var(--ease-out) both}
+  .controls .btn{padding:9px 14px}
+  .controls .play{min-width:112px;justify-content:center}
+  .speed{display:flex;background:var(--brand-soft);border-radius:10px;padding:3px}
+  .speed button{border:0;background:transparent;color:var(--ink-2);font-weight:700;font-size:12px;padding:6px 9px;border-radius:8px;cursor:pointer;transition:background var(--t-fast),color var(--t-fast)}
+  .speed button.on{background:#fff;color:var(--brand);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+  .vsep{width:1px;height:26px;background:var(--line);margin:0 2px}
+
+  .legend{position:absolute;z-index:1000;top:12px;left:12px;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--sh-1);font-size:12px;overflow:hidden;animation:fadeIn var(--t-slow) .3s both}
+  .legend summary{list-style:none;cursor:pointer;padding:8px 12px;font-weight:700;color:var(--brand);display:flex;align-items:center;gap:6px}
+  .legend summary::-webkit-details-marker{display:none}
+  .legend summary::after{content:"▾";margin-inline-start:auto;transition:transform var(--t-fast)}
+  .legend[open] summary::after{transform:rotate(180deg)}
+  .legend .items{padding:0 12px 10px;line-height:2}
+  .legend i{display:inline-block;vertical-align:middle;margin-inline-end:8px}
+  .lg-a{width:12px;height:12px;border-radius:50%;background:var(--area);border:2px solid #fff;box-shadow:0 0 0 1px var(--area)}
+  .lg-s{width:11px;height:11px;transform:rotate(45deg);background:var(--brand);border-radius:2px}
+  .lg-d{width:11px;height:11px;transform:rotate(45deg);background:var(--ded);border-radius:2px}
+  .lg-g{width:11px;height:11px;transform:rotate(45deg);background:#fff;border:2px dashed #8a9aa4}
+  .lg-o{width:22px;border-top:2px dashed var(--bad)}
+  .lg-r{width:22px;border-top:4px solid var(--brand);border-radius:3px}
+
+  /* toast */
+  .toast{position:absolute;z-index:1200;top:14px;left:50%;transform:translate(-50%,-140%);background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px;font-size:13px;box-shadow:var(--sh-2);transition:transform var(--t-med) var(--ease-out),opacity var(--t-med);opacity:0;max-width:min(92%,520px);text-align:center;pointer-events:none}
+  .toast.show{transform:translate(-50%,0);opacity:1}
+  .toast b.ok{color:#8fe0b8} .toast b.bad{color:#ffb3aa}
+
+  /* ============ Summaries drawer ============ */
+  .scrim{position:fixed;inset:0;background:rgba(15,35,30,.28);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity var(--t-med);z-index:1300}
+  .scrim.show{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;z-index:1400;top:0;bottom:0;left:0;width:min(560px,94vw);background:#fff;box-shadow:var(--sh-2);transform:translateX(-104%);transition:transform var(--t-slow) var(--ease-out);display:flex;flex-direction:column;border-top-right-radius:18px;border-bottom-right-radius:18px}
+  .drawer.show{transform:none}
+  .drawer .d-h{display:flex;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line)}
+  .drawer .d-h h2{margin:0;font-size:17px;color:var(--brand)}
+  .drawer .d-h .x{margin-inline-start:auto;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:18px;color:var(--ink-2);cursor:pointer;transition:background var(--t-fast),transform var(--t-fast)}
+  .drawer .d-h .x:hover{background:var(--brand-soft);transform:rotate(90deg)}
+  .drawer .d-b{overflow-y:auto;padding:12px 16px 24px}
+  .acc{border:1px solid var(--line);border-radius:var(--r-md);margin-bottom:10px;background:#fff;overflow:hidden}
+  .drawer.show .acc{animation:rise var(--t-slow) var(--ease-out) both}
+  .drawer.show .acc:nth-child(2){animation-delay:.05s} .drawer.show .acc:nth-child(3){animation-delay:.1s}
+  .drawer.show .acc:nth-child(4){animation-delay:.15s} .drawer.show .acc:nth-child(5){animation-delay:.2s}
+  .acc > button{width:100%;display:flex;align-items:center;gap:10px;border:0;background:#fff;padding:13px 14px;font-size:14.5px;font-weight:700;color:var(--brand);cursor:pointer;text-align:right}
+  .acc > button:hover{background:var(--brand-tint)}
+  .acc > button .chev{margin-inline-start:auto;transition:transform var(--t-med) var(--ease-out);color:var(--muted)}
+  .acc.open > button .chev{transform:rotate(180deg)}
+  .acc .body{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--t-med) var(--ease-out)}
+  .acc.open .body{grid-template-rows:1fr}
+  .acc .body > div{overflow:hidden}
+  .acc .inner{padding:0 14px 14px}
+  .vd{color:var(--ink-2);display:flex;gap:10px;padding:10px 12px;border-radius:10px;margin-bottom:8px;font-size:13px;line-height:1.75}
+  .vd .vi{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;flex:none}
+  .vd.ok{background:var(--ok-soft)} .vd.ok .vi{background:var(--ok)}
+  .vd.warn{background:var(--warn-soft)} .vd.warn .vi{background:var(--warn)}
+  .vd.bad{background:var(--bad-soft)} .vd.bad .vi{background:var(--bad)}
+  .vd b{display:block;color:var(--ink)}
+  table{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px}
+  th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+  th{background:var(--brand-tint);color:var(--brand);font-weight:700;font-size:12px;position:sticky;top:0}
+  td.n,th.n{text-align:center;font-variant-numeric:tabular-nums}
+  .mx td,.mx th{text-align:center;padding:8px 4px}
+  .mx td.c-ok{background:var(--ok-soft);color:var(--ok);font-weight:700}
+  .mx td.c-warn{background:var(--warn-soft);color:var(--warn);font-weight:700}
+  .mx td.c-d{color:#bbb}
+  .mx tbody tr:hover td{filter:brightness(.97)}
+  .pill{display:inline-block;font-size:11px;font-weight:700;border-radius:20px;padding:2px 8px;white-space:nowrap}
+  .p-pass{background:var(--ok-soft);color:var(--ok)} .p-fail{background:var(--bad-soft);color:var(--bad)}
+  .p-partial{background:var(--warn-soft);color:var(--warn)} .p-na{background:#eef0f1;color:#7a8a96}
+  .rmk{display:block;font-size:11.5px;color:var(--muted)}
+  .alt{display:flex;gap:10px;padding:10px 0;border-top:1px dashed var(--line);font-size:13px;line-height:1.75}
+  .alt:first-child{border-top:0}
+  .alt .num{width:24px;height:24px;border-radius:8px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-weight:700;flex:none}
+  .alt b{display:block}
+  .note{font-size:12.5px;color:var(--ink-2);line-height:1.8;background:var(--brand-tint);border-radius:10px;padding:10px 12px}
+  .kbd{font-size:11.5px;color:var(--muted);margin-top:10px}
+  kbd{font-family:inherit;font-size:11px;background:#fff;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px}
+
+  /* footer */
+  footer{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;border-top:1px solid var(--line);padding:8px 16px;font-size:12px;color:var(--muted)}
+  footer b{color:var(--brand)}
+
+  /* ============ Motion ============ */
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes fadeDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  @keyframes riseC{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
+  @keyframes pop{0%{opacity:0;transform:rotate(45deg) scale(.3)}70%{transform:rotate(45deg) scale(1.12)}100%{opacity:1;transform:rotate(45deg) scale(1)}}
+  @keyframes ring{0%{opacity:.55;transform:scale(.7)}80%,100%{opacity:0;transform:scale(1.6)}}
+  @keyframes arrive{0%{transform:rotate(45deg) scale(1)}35%{transform:rotate(45deg) scale(1.35)}100%{transform:rotate(45deg) scale(1)}}
+  @keyframes bob{from{transform:translateY(0)}to{transform:translateY(-1.5px)}}
+  @keyframes flow{to{stroke-dashoffset:-24}}
+  .card:nth-child(2){animation-delay:.06s} .card:nth-child(3){animation-delay:.12s} .card:nth-child(4){animation-delay:.18s}
+  .unit{animation-delay:0s} .loop{animation-delay:.3s}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}
+  }
+
+  /* ============ Responsive ============ */
+  @media (max-width:980px){
+    .app{grid-template-columns:1fr;grid-template-rows:auto 62vh auto auto;height:auto}
+    .mapwrap{grid-row:2;min-height:62vh} aside.panel{grid-row:3;border-left:0;border-top:1px solid var(--line);overflow:visible}
+    header{flex-wrap:wrap;gap:10px;padding:8px 12px 12px}
+    .org img{height:40px} .org .sep,.org .txt{display:none}
+    .ttl{order:3;flex-basis:100%;text-align:right} .ttl h1{font-size:16px} .ttl p{font-size:11px}
+    header .btn{margin-inline-start:auto}
+    .controls{bottom:12px;gap:4px;padding:5px} .controls .btn{padding:8px 10px;font-size:12.5px} .controls .play{min-width:92px}
+    .drawer{top:auto;left:0;right:0;width:100%;height:86vh;border-radius:18px 18px 0 0;transform:translateY(104%)}
+    .drawer.show{transform:none}
+  }
+  @media (max-width:600px){ .legend{display:none} .speed{display:none} .vsep{display:none} }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="org">
+      <img src="data:image/png;base64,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" alt="شعار المواصفات السعودية">
+    </div>
+    <div class="ttl">
+      <h1>خطة تشغيل وحدة الفحص الفني الدوري المتنقلة</h1>
+      <p>مهد الذهب · المويه الجديدة · قيا · ميسان · العفيرية — الحد الأقصى 100 كم مسافة طريق</p>
+    </div>
+    <button class="btn" id="sumBtn" aria-expanded="false" aria-controls="drawer"><span class="ic">📊</span><span class="lbl">إظهار الملخصات</span></button>
+  </header>
+
+  <aside class="panel" id="panel"></aside>
+
+  <div class="mapwrap">
+    <div id="map"></div>
+    <details class="legend" open>
+      <summary>دليل الخريطة</summary>
+      <div class="items">
+        <div><i class="lg-a"></i>منطقة مستهدفة</div>
+        <div><i class="lg-s"></i>محطة (المقترح المختار)</div>
+        <div><i class="lg-g"></i>مقترح آخر (اضغط للتبديل)</div>
+        <div><i class="lg-d"></i>محطة مخصصة للعفيرية</div>
+        <div><i class="lg-r"></i>مسار دورة الوحدة</div>
+        <div><i class="lg-o"></i>خدمة اختيارية تتجاوز 100 كم</div>
+        <div><i class="lg-b"></i>ميزة إضافية (تظهر مع مقترحات معينة)</div>
+      </div>
+    </details>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="controls" role="toolbar" aria-label="التحكم بالحركة">
+      <button class="btn primary play" id="play" title="تشغيل / إيقاف (مسافة)"><span class="ic">▶</span><span class="lbl">تشغيل</span></button>
+      <button class="btn" id="reset" title="إعادة (R)"><span class="ic">↺</span>إعادة</button>
+      <span class="vsep"></span>
+      <div class="speed" role="group" aria-label="السرعة">
+        <button data-v="1" class="on">1×</button><button data-v="2">2×</button><button data-v="4">4×</button>
+      </div>
+      <span class="vsep"></span>
+      <button class="btn" id="fit" title="عرض كامل الخطة"><span class="ic">⤢</span>الكل</button>
+    </div>
+  </div>
+
+  <footer><b>مركز سلامة المركبات</b> · جميع الحقوق محفوظة الهيئة السعودية للمواصفات والمقاييس والجودة © 2026</footer>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<section class="drawer" id="drawer" aria-hidden="true" aria-label="الملخصات والتحليل">
+  <div class="d-h"><span class="ic">📊</span><h2>الملخصات والتحليل</h2><button class="x" id="closeD" aria-label="إغلاق">×</button></div>
+  <div class="d-b" id="drawerBody"></div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+(function(){
+  const D = JSON.parse(document.getElementById('plan-data').textContent);
+  const A = D.areas, MAX = D.maxKm, SUM = D.summary;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sel = {}; D.stations.forEach(s => sel[s.id] = s.default);
+  const opt = s => s.options[sel[s.id]];
+  const LET = { A:'أ', B:'ب', C:'ج' };
+  const fmt = n => n == null ? '—' : (Number.isInteger(n) ? n : n.toFixed(1));
+  const colorOf = s => s.type === 'dedicated' ? '#8d5316' : '#065343';
+  const kmTxt = x => x.km === 0 ? 'داخل المدينة' : fmt(x.km) + ' كم';
+  const $ = id => document.getElementById(id);
+
+  /* ---------------- map ---------------- */
+  const map = L.map('map', { zoomControl:false, zoomSnap:.25 });
+  L.control.zoom({ position:'topright' }).addTo(map);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; OpenStreetMap' }).addTo(map);
+  const all = L.latLngBounds([]);
+  Object.values(A).forEach(a => {
+    L.marker([a.lat, a.lng], { zIndexOffset: 3000, keyboard:false, interactive:false, icon: L.divIcon({ className:'', iconSize:[0,0], iconAnchor:[0,8],
+      html:`<div class="m-area ${a.extra ? 'extra' : ''}"><div class="dot"></div><div class="m-lbl">${a.name}${a.extra ? ' <small>(إضافية)</small>' : ''}</div></div>` }) }).addTo(map);
+    all.extend([a.lat, a.lng]);
+  });
+  D.stations.forEach(s => Object.values(s.options).forEach(o => all.extend([o.lat, o.lng])));
+  const fitAll = (anim) => map.flyToBounds(all, { paddingTopLeft:[40,60], paddingBottomRight:[40,110], duration: anim && !reduce ? .9 : 0 });
+  map.fitBounds(all, { paddingTopLeft:[40,60], paddingBottomRight:[40,110] });
+  // bonus labels crowd the overview: show them only when zoomed in
+  const zoomCls = () => map.getContainer().classList.toggle('z-lo', map.getZoom() < 9);
+  map.on('zoomend', zoomCls); zoomCls();
+
+  const layer = L.layerGroup().addTo(map);
+  const stMarkers = {};
+  // a station that sits on a target area is drawn beside it, so the area's blue marker stays visible
+  const onArea = o => Object.values(A).some(a => map.distance([a.lat, a.lng], [o.lat, o.lng]) < 1500);
+  const stIcon = (s, o, ghost, k) => L.divIcon({ className:'', iconSize:[0,0], iconAnchor: onArea(o) ? [-34, 15] : [0, 15],
+    html:`<div class="m-st ${ghost?'ghost':''}" style="color:${colorOf(s)}"><div class="dia" style="background:${colorOf(s)}"><span>${s.id.slice(1)}</span></div>${ghost ? `<div class="m-lbl">مقترح ${LET[k]}</div>` : (onArea(o) ? '' : `<div class="m-lbl">${o.name}</div>`)}</div>` });
+
+  function popupHtml(s, o){
+    const rows = o.serves.map(x => `<div class="r"><span>${A[x.area].name}</span><b class="${x.km<=MAX?'ok':'bad'}">${kmTxt(x)} ${x.km<=MAX?'✔':'✖'}</b></div>`).join('')
+      + (o.optional||[]).map(x => `<div class="r"><span>${A[x.area].name} <span class="opt">اختياري</span></span><b class="bad">${fmt(x.km)} كم ✖</b></div>`).join('');
+    return `<div class="pop"><h4>${s.title} — ${o.name}</h4><div class="pl">${o.place}</div>${rows}<p>${o.note}</p></div>`;
+  }
+
+  function draw(){
+    layer.clearLayers();
+    D.stations.forEach(s => {
+      Object.entries(s.options).forEach(([k, o]) => {
+        const ghost = k !== sel[s.id], col = colorOf(s);
+        if (ghost) {
+          L.marker([o.lat, o.lng], { icon: stIcon(s, o, true, k), zIndexOffset: 700, title: o.name + ' — اضغط لاختيار هذا المقترح' })
+            .on('click', () => choose(s.id, k)).addTo(layer);
+          return;
+        }
+        L.circle([o.lat, o.lng], { radius: MAX*1000, color: col, weight: 1.2, dashArray:'6 7', fillColor: col, fillOpacity:.045, interactive:false }).addTo(layer);
+        o.serves.forEach(x => {
+          if (x.km === 0) return;
+          const a = A[x.area], bad = x.km > MAX;
+          L.polyline([[o.lat,o.lng],[a.lat,a.lng]], { color: bad ? '#c0392b' : col, weight: 2.5, dashArray:'2 7', lineCap:'round', interactive:false })
+            .bindTooltip(fmt(x.km)+' كم', { permanent:true, direction:'center', className:'dist'+(bad?' bad':'') }).addTo(layer);
+        });
+        (o.optional||[]).forEach(x => {
+          const a = A[x.area];
+          L.polyline([[o.lat,o.lng],[a.lat,a.lng]], { color:'#c0392b', weight:2, dashArray:'6 8', opacity:.75, interactive:false })
+            .bindTooltip(fmt(x.km)+' كم — اختياري', { permanent:true, direction:'center', className:'dist bad' }).addTo(layer);
+        });
+        (o.bonus || []).forEach(b => {   // extra benefit, shown only while this option is selected
+          L.polyline([[o.lat,o.lng],[b.lat,b.lng]], { color:'#0096b6', weight:2, dashArray:'1 6', lineCap:'round', interactive:false })
+            .addTo(layer);
+          L.marker([b.lat, b.lng], { zIndexOffset: 2500, icon: L.divIcon({ className:'', iconSize:[0,0], iconAnchor:[9,9],
+            html:`<div class="m-bonus"><div class="dot">+</div><div class="m-lbl">${b.name} · ${fmt(b.km)} كم <small>ميزة إضافية</small></div></div>` }) })
+            .bindPopup(`<div class="pop"><h4>${b.name} — ميزة إضافية</h4><div class="pl">مو من المناطق المستهدفة الخمس</div><p>تبعد ${fmt(b.km)} كم بالطريق عن محطة ${o.name}${b.fixedKm ? `، بدل نحو ${Math.round(b.fixedKm)} كم إلى محطة الفحص الثابتة في ${b.fixedName}، فتوفر على أهلها قرابة ${Math.round(b.fixedKm - b.km)} كم` : ''}.</p></div>`, { maxWidth: 280 })
+            .addTo(layer);
+        });
+        stMarkers[s.id] = L.marker([o.lat, o.lng], { icon: stIcon(s, o, false, k), zIndexOffset: 1000 }).bindPopup(popupHtml(s, o), { maxWidth: 300 }).addTo(layer);
+      });
+    });
+    buildRoute();
+  }
+
+  function choose(id, k){
+    if (sel[id] === k) return;
+    sel[id] = k; refresh();
+    const s = D.stations.find(x => x.id === id), o = s.options[k];
+    const okAll = o.serves.every(x => x.km <= MAX);
+    toast(`${s.title}: <b>${o.name}</b> — ` + (okAll ? '<b class="ok">ضمن 100 كم ✔</b>' : '<b class="bad">' + o.serves.filter(x => x.km > MAX).map(x => A[x.area].name + ' ' + fmt(x.km) + ' كم').join('، ') + ' ✖</b>'));
+  }
+
+  /* ---------------- panel ---------------- */
+  function panel(){
+    const P = $('panel');
+    P.innerHTML = `<div class="unit">
+        <div class="u-h"><span>🚚 موقع وحدة الفحص</span><small id="ustep"></small></div>
+        <div id="ustat"></div>
+        <div class="stepper" id="stepper"></div>
+        <div class="u-tot"><span>الإجمالي المقطوع</span><span><b id="udone">0</b> من <span id="utot">0</span> كم</span></div>
+        <div class="hint">اسحب الشاحنة بالماوس على مسار الخطة، أو اضغط تشغيل</div>
+      </div>` + `<div class="sec-h">المحطات — اضغط على البطاقة لتقريب الخريطة</div>` + D.stations.map(s => {
+      const o = opt(s), keys = Object.keys(s.options), ded = s.type === 'dedicated';
+      const seg = keys.length > 1 ? `<div class="seg" data-k="${sel[s.id]}" style="--n:${keys.length}"><span class="thumb"></span>${keys.map(k => `<button data-s="${s.id}" data-k="${k}" class="${sel[s.id]===k?'on':''}" aria-pressed="${sel[s.id]===k}">المقترح ${LET[k]}<small>${s.options[k].name}</small></button>`).join('')}</div>` : '';
+      const allOk = o.serves.every(x => x.km <= MAX);
+      const tag = ded ? `<span class="tag t-ded">${o.tag || 'للعفيرية فقط'}</span>` : (allOk ? '<span class="tag t-ok">ضمن 100 كم</span>' : '<span class="tag t-bad">يتجاوز 100 كم</span>');
+      const row = (x, optional) => {
+        const good = !optional && x.km <= MAX, w = Math.min(100, (x.km / 160) * 100);
+        return `<li><div style="flex:1"><div style="display:flex;justify-content:space-between;align-items:center">
+          <span class="nm ${A[x.area].extra ? 'ex' : ''}">${A[x.area].name}${A[x.area].extra ? ' <span class="xtra">إضافية</span>' : ''}${optional ? ' <span class="opt">اختياري</span>' : ''}</span>
+          <span class="km ${good?'ok':'bad'}">${kmTxt(x)} <span class="ico">${good?'✔':'✖'}</span></span></div>
+          <div class="meter"><i style="width:${w}%;background:${good?'var(--ok)':'var(--bad)'}"></i></div></div></li>`;
+      };
+      const rows = o.serves.map(x => row(x, false)).join('') + (o.optional||[]).map(x => row(x, true)).join('');
+      return `<div class="card ${ded?'ded':''}" data-s="${s.id}" tabindex="0"><h3><span class="gem"></span>${s.title}${tag}</h3>${seg}<div class="place">${o.name} · ${o.place}</div><ul class="rows">${rows}</ul>${o.plus ? `<div class="plus">＋ ${o.plus}</div>` : ''}</div>`;
+    }).join('') + `
+      <div class="loop"><span>طول الدورة كاملة</span><b><span id="loopkm">0</span> <small>كم</small></b></div>`;
+    P.querySelectorAll('.seg button').forEach(btn => btn.onclick = e => { e.stopPropagation(); choose(btn.dataset.s, btn.dataset.k); });
+    P.querySelectorAll('.card').forEach(c => {
+      const go = () => focusStation(c.dataset.s);
+      c.onclick = go; c.onkeydown = e => { if (e.key === 'Enter') go(); };
+    });
+  }
+
+  function focusStation(id){
+    const s = D.stations.find(x => x.id === id), o = opt(s);
+    const bb = L.latLngBounds([[o.lat, o.lng]]);
+    o.serves.concat(o.optional||[]).forEach(x => bb.extend([A[x.area].lat, A[x.area].lng]));
+    map.flyToBounds(bb.pad(.25), { duration: reduce ? 0 : .8, paddingBottomRight:[0,80] });
+  }
+
+  /* ---------------- route & truck ---------------- */
+  let seq = [], legs = [], path = [], stopIdx = [], cum = [];
+  const truckSvg = `<svg width="44" height="30" viewBox="0 0 44 30" xmlns="http://www.w3.org/2000/svg">
+    <rect x="1" y="5" width="26" height="16" rx="3" fill="#065343"/><rect x="3.5" y="7.5" width="21" height="11" rx="2" fill="#0a7a55"/>
+    <path d="M7 13h13M13.5 9.5v7" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".9"/>
+    <path d="M27 9h8l6 7v5H27z" fill="#0096b6"/><rect x="30" y="11" width="5" height="4.5" rx="1" fill="#e6f6fa"/>
+    <circle cx="9" cy="23" r="4" fill="#24313a"/><circle cx="9" cy="23" r="1.6" fill="#c9d3d8"/>
+    <circle cx="34" cy="23" r="4" fill="#24313a"/><circle cx="34" cy="23" r="1.6" fill="#c9d3d8"/></svg>`;
+  const truck = L.marker([0,0], { icon: L.divIcon({ className:'truck-ico', html:`<div class="truck" id="truckEl">${truckSvg}</div>`, iconSize:[44,30], iconAnchor:[22,24] }), zIndexOffset: 2000, draggable: true, autoPan: true, keyboard:false }).addTo(map);
+  truck.bindTooltip('', { permanent:true, direction:'top', offset:[0,-22], className:'truck-tip' });
+  const tEl = () => $('truckEl');
+  let routeLine = null, routeGlow = null, reqId = 0;
+
+  function drawRouteLine(coords){
+    if (routeLine) map.removeLayer(routeLine);
+    if (routeGlow) map.removeLayer(routeGlow);
+    routeGlow = L.polyline(coords, { color:'#065343', weight:10, opacity:.12, interactive:false, className:'route-path' }).addTo(map);
+    routeLine = L.polyline(coords, { color:'#065343', weight:4, opacity:.9, interactive:false, className:'route-path' }).addTo(map);
+    const p = routeLine._path;
+    if (p && !reduce && p.getTotalLength) {
+      const len = p.getTotalLength();
+      p.style.transition = 'none'; p.style.strokeDasharray = len; p.style.strokeDashoffset = len;
+      p.getBoundingClientRect();
+      p.style.transition = 'stroke-dashoffset 1.4s cubic-bezier(.65,0,.35,1)';
+      p.style.strokeDashoffset = 0;
+      setTimeout(() => { p.style.transition = ''; p.style.strokeDasharray = ''; p.style.strokeDashoffset = ''; }, 1500);
+    }
+  }
+
+  function buildRoute(){
+    const st = D.stations.map(s => ({ s, k: sel[s.id], o: opt(s) }));
+    seq = [st[0], st[1], st[2], st[0]];
+    legs = [0,1,2].map(i => D.legsKm[seq[i].s.id + seq[i].k + '>' + seq[i+1].s.id + seq[i+1].k]);
+    countTo($('loopkm'), total()); $('utot').textContent = total();
+    path = seq.map(x => [x.o.lat, x.o.lng]); stopIdx = [0,1,2,3];
+    drawRouteLine(path);
+    reset();
+    const my = ++reqId;
+    fetch('https://router.project-osrm.org/route/v1/driving/' + seq.map(x => x.o.lng+','+x.o.lat).join(';') + '?overview=full&geometries=geojson')
+      .then(r => r.ok ? r.json() : Promise.reject()).then(j => {
+        if (my !== reqId || !j.routes || !j.routes[0]) return;
+        const R = j.routes[0], c = R.geometry.coordinates.map(p => [p[1], p[0]]);
+        // split the geometry by leg distances
+        const idx = [0]; let acc = 0, li = 0, target = R.legs[0].distance;
+        for (let i = 1; i < c.length && li < 2; i++){ acc += map.distance(c[i-1], c[i]); if (acc >= target){ idx.push(i); li++; target += R.legs[li].distance; } }
+        while (idx.length < 3) idx.push(c.length - 1); idx.push(c.length - 1);
+        path = c; stopIdx = idx; drawRouteLine(c); reset();
+      }).catch(() => {});
+  }
+
+  const name = i => seq[i % 3].o.name;
+  const short = i => seq[i % 3].s.title;
+  const total = () => legs.reduce((a,b) => a+b, 0);
+  let prog = 0, playing = false, last = null, dwell = 0, next = 1, legT = 0, speed = 1;
+  const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
+  const invEase = f => { let lo = 0, hi = 1; for (let k = 0; k < 24; k++){ const m = (lo+hi)/2; if (ease(m) < f) lo = m; else hi = m; } return (lo+hi)/2; };
+  const legDur = i => (1.8 + legs[i-1] / 200) / speed;
+  function computeCum(){ cum = [0]; for (let i = 1; i < path.length; i++) cum.push(cum[i-1] + map.distance(path[i-1], path[i])); }
+  function posAt(m){
+    let lo = 0, hi = cum.length - 1; if (m <= 0) return path[0]; if (m >= cum[hi]) return path[hi];
+    while (hi - lo > 1){ const md = (lo+hi) >> 1; if (cum[md] <= m) lo = md; else hi = md; }
+    const t = (m - cum[lo]) / ((cum[hi] - cum[lo]) || 1);
+    return [path[lo][0] + (path[hi][0]-path[lo][0])*t, path[lo][1] + (path[hi][1]-path[lo][1])*t];
+  }
+  function face(m){
+    const a = map.latLngToLayerPoint(posAt(Math.max(0, m - 2000))), b = map.latLngToLayerPoint(posAt(m + 2000));
+    const el = tEl(); if (el && Math.abs(b.x - a.x) > 1) el.classList.toggle('flip', b.x < a.x);
+  }
+  function place(m){ truck.setLatLng(posAt(m)); face(m); showStatus(m); }
+
+  function frame(ts){
+    if (!playing) { last = null; return; }
+    if (last === null) last = ts; const dt = Math.min((ts - last) / 1000, .1); last = ts;
+    if (dwell > 0){ dwell -= dt; requestAnimationFrame(frame); return; }
+    const st = cum[stopIdx[next-1]], en = cum[stopIdx[next]];
+    legT += dt; const t = Math.min(1, legT / legDur(next));
+    prog = st + ease(t) * (en - st); place(prog);
+    if (t >= 1){
+      arrive(next % 3); dwell = .9 / speed; next++; legT = 0;
+      if (next > 3){ stop(); return; }
+    }
+    requestAnimationFrame(frame);
+  }
+  function arrive(i){
+    const mk = stMarkers[seq[i].s.id]; const el = mk && mk.getElement() && mk.getElement().querySelector('.m-st');
+    if (el){ el.classList.remove('arrive'); void el.offsetWidth; el.classList.add('arrive'); }
+  }
+  function setPlayUI(on){
+    const b = $('play'); b.querySelector('.ic').textContent = on ? '❚❚' : '▶'; b.querySelector('.lbl').textContent = on ? 'إيقاف' : 'تشغيل';
+    const el = tEl(); if (el) el.classList.toggle('moving', on);
+  }
+  function start(){ if (next > 3) reset(); if (playing) return; playing = true; setPlayUI(true); requestAnimationFrame(frame); }
+  function stop(){ playing = false; setPlayUI(false); }
+  function reset(){ stop(); prog = 0; dwell = 0; next = 1; legT = 0; last = null; computeCum(); place(0); }
+
+  /* status: where the unit is + km travelled */
+  function statusAt(m){
+    let i = 1; while (i < 3 && m > cum[stopIdx[i]] + 1) i++;
+    const st = cum[stopIdx[i-1]], en = cum[stopIdx[i]];
+    const f = en > st ? Math.min(1, Math.max(0, (m - st) / (en - st))) : 1;
+    const before = legs.slice(0, i-1).reduce((a,b) => a+b, 0);
+    const legKm = Math.round(legs[i-1] * f);
+    let at = null; if (f <= .012) at = i - 1; else if (f >= .988) at = i;
+    return { i, f, legKm, done: before + legKm, at };
+  }
+  function showStatus(m){
+    const S = statusAt(m), T = total();
+    let tip, txt;
+    if (S.at !== null){
+      const atStart = S.at === 0 && S.done === 0, end = S.at === 3;
+      tip = end ? `اكتملت الدورة · ${T} كم` : (atStart ? 'البداية: ' : 'عند: ') + name(S.at);
+      txt = end ? `<b>اكتملت الدورة</b> ورجعت الوحدة إلى ${name(0)}` : `<b>${atStart ? 'في نقطة البداية' : 'متوقفة في'}</b> ${short(S.at)} — ${name(S.at)}`;
+    } else {
+      tip = `${S.legKm} / ${legs[S.i-1]} كم ← ${name(S.i)}`;
+      txt = `<b>في الطريق</b> من ${name(S.i-1)} إلى <b>${name(S.i)}</b><br>قطعت ${S.legKm} من ${legs[S.i-1]} كم · باقي ${legs[S.i-1] - S.legKm} كم`;
+    }
+    truck.setTooltipContent(tip);
+    const el = $('ustat'); if (el) el.innerHTML = txt;
+    const d = $('udone'); if (d) d.textContent = S.done;
+    const stp = $('ustep'); if (stp) stp.textContent = S.at === 3 ? 'اكتملت' : `المرحلة ${S.i} من 3`;
+    // stepper
+    const sp = $('stepper');
+    if (sp){
+      const labels = [1,2,3,1].map(n => n);
+      const parts = []; for (let k = 0; k < 4; k++){
+        const doneDot = k < S.i || (S.at !== null && k <= S.at) || (k === 0);
+        const now = S.at === k || (S.at === null && k === S.i - 1);
+        parts.push(`<span class="dot ${doneDot?'done':''} ${now?'now':''}">${labels[k]}</span>`);
+        if (k < 3){ const w = k < S.i - 1 ? 100 : (k === S.i - 1 ? S.f * 100 : 0); parts.push(`<span class="ln"><i style="width:${w}%"></i></span>`); }
+      }
+      sp.innerHTML = parts.join('');
+    }
+    // highlight the station card the unit is at / heading to
+    const target = S.at !== null ? S.at % 3 : S.i % 3;
+    const id = seq[target] && seq[target].s.id;
+    document.querySelectorAll('.card').forEach(c => c.classList.toggle('live', c.dataset.s === id));
+  }
+
+  /* manual drag along the route */
+  function snap(ll){
+    const P = map.latLngToLayerPoint(ll); let best = { d: Infinity, m: 0, ll: path[0] };
+    for (let i = 1; i < path.length; i++){
+      const a = map.latLngToLayerPoint(path[i-1]), b2 = map.latLngToLayerPoint(path[i]);
+      const dx = b2.x - a.x, dy = b2.y - a.y, L2 = dx*dx + dy*dy;
+      let t = L2 ? ((P.x - a.x)*dx + (P.y - a.y)*dy) / L2 : 0; t = Math.max(0, Math.min(1, t));
+      const qx = a.x + t*dx, qy = a.y + t*dy, d = (P.x - qx)**2 + (P.y - qy)**2;
+      if (d < best.d) best = { d, m: cum[i-1] + t*(cum[i] - cum[i-1]), ll: map.layerPointToLatLng([qx, qy]) };
+    }
+    return best;
+  }
+  truck.on('dragstart', () => { stop(); dwell = 0; });
+  truck.on('drag', e => { const b_ = snap(e.target.getLatLng()); prog = b_.m; truck.setLatLng(b_.ll); face(prog); showStatus(prog); });
+  truck.on('dragend', () => {
+    const S = statusAt(prog);
+    if (S.at !== null && S.at > 0){ prog = cum[stopIdx[S.at]]; next = S.at + 1; legT = 0; arrive(S.at % 3); }
+    else if (S.at === 0){ prog = 0; next = 1; legT = 0; }
+    else { next = S.i; legT = invEase(S.f) * legDur(next); }
+    place(prog);
+  });
+
+  /* controls */
+  $('play').onclick = () => playing ? stop() : start();
+  $('reset').onclick = reset;
+  $('fit').onclick = () => fitAll(true);
+  document.querySelectorAll('.speed button').forEach(b => b.onclick = () => {
+    const old = speed; speed = +b.dataset.v; legT = legT * old / speed;
+    document.querySelectorAll('.speed button').forEach(x => x.classList.toggle('on', x === b));
+  });
+
+  /* small helpers */
+  let toastT;
+  function toast(html){ const t = $('toast'); t.innerHTML = html; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2600); }
+  function countTo(el, to){
+    if (!el) return; const from = +el.textContent || 0;
+    if (reduce || from === to){ el.textContent = to; return; }
+    const t0 = performance.now(), dur = 700;
+    (function step(now){ const t = Math.min(1, (now - t0) / dur); el.textContent = Math.round(from + (to - from) * ease(t)); if (t < 1) requestAnimationFrame(step); })(t0);
+  }
+
+  /* ---------------- summaries drawer ---------------- */
+  function buildSummaries(){
+    const ic = { ok:'✔', warn:'!', bad:'✖' };
+    const verdicts = SUM.verdicts.map(v => `<div class="vd ${v.type}"><span class="vi">${ic[v.type]}</span><div><b>${v.title}</b>${v.text}</div></div>`).join('');
+    const ord = SUM.matrixOrder;
+    let mx = `<table class="mx"><thead><tr><th></th>${ord.map(id => `<th>${A[id].name}</th>`).join('')}</tr></thead><tbody>`;
+    SUM.matrix.forEach((row, i) => {
+      mx += `<tr><th>${A[ord[i]].name}</th>` + row.map((v, j) => {
+        const c = i === j ? 'c-d' : (v <= 2*MAX ? (v > 2*MAX - 10 ? 'c-warn' : 'c-ok') : '');
+        return `<td class="${c}">${i === j ? '—' : v}</td>`;
+      }).join('') + '</tr>';
+    });
+    mx += `</tbody></table><p class="note" style="margin-top:10px">أي محطة تخدم منطقتين لازم يكون مجموع مسافتيها 200 كم أو أقل، فالزوج اللي مسافته فوق 200 كم ما له محطة مشتركة. الأخضر: زوج ممكن · الأصفر: قريب من الحد.</p>`;
+    const pl = { pass:'<span class="pill p-pass">ينجح</span>', fail:'<span class="pill p-fail">لا ينجح</span>', partial:'<span class="pill p-partial">جزئي</span>', na:'<span class="pill p-na">غير موجود</span>' };
+    const cand = `<table><thead><tr><th>المرشح</th><th>الزوج</th><th class="n">كم ١</th><th class="n">كم ٢</th><th>النتيجة</th></tr></thead><tbody>` +
+      SUM.candidates.map(c => `<tr><td>${c.name}${c.remark ? `<span class="rmk">${c.remark}</span>` : ''}</td><td>${c.pair}</td><td class="n">${fmt(c.d1)}</td><td class="n">${fmt(c.d2)}</td><td>${pl[c.status]}</td></tr>`).join('') + `</tbody></table>`;
+    const alts = SUM.alternatives.map((a, i) => `<div class="alt"><span class="num">${i+1}</span><div><b>${a.title}</b>${a.text}</div></div>`).join('');
+    const sections = [
+      ['🧭', 'الخلاصة', verdicts, true],
+      ['📏', 'مصفوفة مسافات الطريق (كم)', mx, false],
+      ['🔎', 'المرشحات اللي تم تقييمها', cand, false],
+      ['🔀', 'بدائل العفيرية', alts, false],
+      ['ℹ️', 'المصدر والمنهجية', `<div class="note">${SUM.source}</div><div class="kbd">اختصارات: <kbd>مسافة</kbd> تشغيل/إيقاف · <kbd>R</kbd> إعادة · <kbd>S</kbd> الملخصات · <kbd>Esc</kbd> إغلاق</div>`, false]
+    ];
+    $('drawerBody').innerHTML = sections.map(([i, t, b, o]) => `<div class="acc ${o?'open':''}"><button aria-expanded="${o}"><span>${i}</span>${t}<span class="chev">▾</span></button><div class="body"><div><div class="inner">${b}</div></div></div></div>`).join('');
+    $('drawerBody').querySelectorAll('.acc > button').forEach(b => b.onclick = () => { const a = b.parentElement; a.classList.toggle('open'); b.setAttribute('aria-expanded', a.classList.contains('open')); });
+  }
+  function setDrawer(open){
+    $('drawer').classList.toggle('show', open); $('scrim').classList.toggle('show', open);
+    $('drawer').setAttribute('aria-hidden', !open);
+    const b = $('sumBtn'); b.setAttribute('aria-expanded', open); b.querySelector('.lbl').textContent = open ? 'إخفاء الملخصات' : 'إظهار الملخصات';
+    if (open) setTimeout(() => $('closeD').focus(), 50);
+  }
+  $('sumBtn').onclick = () => setDrawer(!$('drawer').classList.contains('show'));
+  $('closeD').onclick = () => setDrawer(false);
+  $('scrim').onclick = () => setDrawer(false);
+  document.addEventListener('keydown', e => {
+    if (e.target.matches('input,textarea')) return;
+    if (e.key === 'Escape') setDrawer(false);
+    else if (e.code === 'Space' && !e.target.closest('button')){ e.preventDefault(); playing ? stop() : start(); }
+    else if (e.key === 'r' || e.key === 'R' || e.key === 'ق') reset();
+    else if (e.key === 's' || e.key === 'S' || e.key === 'س') setDrawer(!$('drawer').classList.contains('show'));
+  });
+
+  function refresh(){ panel(); draw(); }
+  buildSummaries();
+  refresh();
+})();
+</script>
+</body>
+</html>
