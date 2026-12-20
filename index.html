@@ -269,6 +269,13 @@
   .speed button{border:0;background:transparent;color:var(--ink-2);font-weight:700;font-size:12px;padding:6px 9px;border-radius:8px;cursor:pointer;transition:background var(--t-fast),color var(--t-fast)}
   .speed button.on{background:#fff;color:var(--brand);box-shadow:0 1px 3px rgba(0,0,0,.12)}
   .vsep{width:1px;height:26px;background:var(--line);margin:0 2px}
+  .viewmode{position:absolute;z-index:1000;top:12px;left:50%;transform:translateX(-50%);display:grid;grid-template-columns:1fr 1fr;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh-2);padding:4px;animation:fadeIn var(--t-slow) .25s both}
+  .viewmode button{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:6px;border:0;background:transparent;color:var(--ink-2);font:inherit;font-weight:700;font-size:12.5px;padding:7px 12px;border-radius:10px;cursor:pointer;white-space:nowrap;transition:color var(--t-med)}
+  .viewmode button svg{width:15px;height:15px;flex:none}
+  .viewmode button.on{color:#fff}
+  .viewmode .vm-thumb{position:absolute;top:4px;bottom:4px;width:calc(50% - 4px);inset-inline-start:4px;border-radius:10px;background:var(--brand);box-shadow:0 2px 8px rgba(6,83,67,.3);transition:inset-inline-start var(--t-med) var(--ease-out)}
+  .viewmode[data-mode="road"] .vm-thumb{inset-inline-start:50%}
+  @media (max-width:600px){ .viewmode{top:10px} .viewmode button{font-size:12px;padding:7px 10px} }
 
   .legend{position:absolute;z-index:1000;top:12px;left:12px;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--sh-1);font-size:12px;overflow:hidden;animation:fadeIn var(--t-slow) .3s both}
   .legend summary{list-style:none;cursor:pointer;padding:8px 12px;font-weight:700;color:var(--brand);display:flex;align-items:center;gap:6px}
@@ -402,6 +409,11 @@
       </div>
     </details>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="viewmode" id="viewmode" role="group" aria-label="طريقة عرض المسار" data-mode="straight">
+      <span class="vm-thumb" aria-hidden="true"></span>
+      <button data-m="straight" class="on" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3 13 4 12 13 4 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>مسار مبسّط</button>
+      <button data-m="road" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13c2-1 1-4 4-5s3-4 6-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>الطريق الفعلي</button>
+    </div>
     <div class="controls" role="toolbar" aria-label="التحكم بالحركة">
       <button class="btn primary play" id="play" title="تشغيل / إيقاف (مسافة)"><span class="ic">▶</span><span class="lbl">تشغيل</span></button>
       <button class="btn" id="reset" title="إعادة (R)"><span class="ic">↺</span>إعادة</button>
@@ -448,8 +460,8 @@
     all.extend([a.lat, a.lng]);
   });
   D.stations.forEach(s => Object.values(s.options).forEach(o => all.extend([o.lat, o.lng])));
-  const fitAll = (anim) => map.flyToBounds(all, { paddingTopLeft:[40,60], paddingBottomRight:[40,110], duration: anim && !reduce ? .9 : 0 });
-  map.fitBounds(all, { paddingTopLeft:[40,60], paddingBottomRight:[40,110] });
+  const fitAll = (anim) => map.flyToBounds(all, { paddingTopLeft:[40,105], paddingBottomRight:[40,110], duration: anim && !reduce ? .9 : 0 });
+  map.fitBounds(all, { paddingTopLeft:[40,105], paddingBottomRight:[40,110] });
   // bonus labels crowd the overview: show them only when zoomed in
   const zoomCls = () => map.getContainer().classList.toggle('z-lo', map.getZoom() < 9);
   map.on('zoomend', zoomCls); zoomCls();
@@ -519,7 +531,7 @@
         <div id="ustat"></div>
         <div class="stepper" id="stepper"></div>
         <div class="u-tot"><span>الإجمالي المقطوع</span><span><b id="udone">0</b> من <span id="utot">0</span> كم</span></div>
-        <div class="hint">اسحب الشاحنة بالماوس على مسار الخطة، أو اضغط تشغيل</div>
+        <div class="hint">اضغط تشغيل أو اسحب الشاحنة، ويتحول المسار تلقائياً إلى الطريق الفعلي</div>
       </div>` + `<div class="sec-h">المحطات — اضغط على البطاقة لتقريب الخريطة</div>` + D.stations.map(s => {
       const o = opt(s), keys = Object.keys(s.options), ded = s.type === 'dedicated' || s.type === 'single';
       const seg = keys.length > 1 ? `<div class="seg" data-k="${sel[s.id]}" style="--n:${keys.length}"><span class="thumb"></span>${keys.map(k => `<button data-s="${s.id}" data-k="${k}" class="${sel[s.id]===k?'on':''}" aria-pressed="${sel[s.id]===k}">المقترح ${LET[k]}<small>${s.options[k].name}</small></button>`).join('')}</div>` : '';
@@ -562,6 +574,14 @@
   truck.bindTooltip('', { permanent:true, direction:'top', offset:[0,-22], className:'truck-tip' });
   const tEl = () => $('truckEl');
   let routeLine = null, routeGlow = null, reqId = 0;
+  // Two views of the same loop: a simplified square (stations joined by straight lines) shown first,
+  // and the actual road, shown as soon as the unit moves (play or drag). A built-in road shape is used
+  // when the live routing service can't be reached (e.g. file previews), so the switch always works.
+  const ROAD_FALLBACK = [[41.744702,22.434091],[41.552668,22.35019],[41.40116,22.589249],[41.135508,22.618984],[41.115977,23.056453],[40.883764,23.257778],[40.836544,23.421951],[40.865066,23.507059],[40.836544,23.421951],[40.883764,23.257778],[41.115977,23.056453],[41.133778,22.624108],[41.059535,22.639215],[40.75962,22.490991],[40.679519,22.300278],[40.731917,22.26269],[40.736783,22.162971],[40.660044,21.760119],[40.679181,21.589277],[40.50509,21.45203],[40.422824,21.289201],[40.476074,21.226962],[40.523081,21.244701],[40.770526,21.165267],[40.988992,21.054175],[41.038182,21.048061],[41.106127,20.957886],[41.312726,20.592424],[41.307215,20.36027],[41.456552,20.013541],[41.583539,20.092352],[41.651815,20.279247],[41.587593,20.271809],[41.598917,20.431829],[41.677472,20.535257],[41.71468,20.742996],[41.598589,20.858196],[41.55746,21.152596],[41.730502,21.290707],[41.7501,21.428534],[41.935311,21.703983],[42.036667,21.961351],[41.815436,22.038819],[41.462044,22.245751],[41.565651,22.362425],[41.744702,22.434091]];
+  const VIA = [40.66, 21.76]; // عشيرة: keeps the مهد الذهب ← قيا leg on the Taif road, as in Google Maps
+  let straight = null, road = null, mode = 'straight', morphRaf = 0;
+  function nearestIdx(c, ll, from){ let b = from, bd = Infinity; for (let i = from; i < c.length; i++){ const d = (c[i][0]-ll[0])**2 + (c[i][1]-ll[1])**2; if (d < bd){ bd = d; b = i; } } return b; }
+  function roadFrom(c){ const idx = [0]; for (let k = 1; k < N; k++) idx.push(nearestIdx(c, [seq[k].o.lat, seq[k].o.lng], idx[k-1] + 1)); idx.push(c.length - 1); return { path: c, idx }; }
 
   function drawRouteLine(coords){
     if (routeLine) map.removeLayer(routeLine);
@@ -584,19 +604,17 @@
     N = st.length; seq = [...st, st[0]];
     legs = st.map((_, i) => D.legsKm[seq[i].s.id + seq[i].k + '>' + seq[i+1].s.id + seq[i+1].k]);
     countTo($('loopkm'), total()); $('utot').textContent = total();
-    path = seq.map(x => [x.o.lat, x.o.lng]); stopIdx = seq.map((_, i) => i);
-    drawRouteLine(path);
+    straight = { path: seq.map(x => [x.o.lat, x.o.lng]), idx: seq.map((_, i) => i) };
+    road = roadFrom(ROAD_FALLBACK.map(p => [p[1], p[0]]));
+    cancelAnimationFrame(morphRaf); mode = 'straight'; path = straight.path; stopIdx = straight.idx; drawRouteLine(path); setModeUI();
     reset();
     const my = ++reqId;
-    fetch('https://router.project-osrm.org/route/v1/driving/' + seq.map(x => x.o.lng+','+x.o.lat).join(';') + '?overview=full&geometries=geojson')
+    const pts = seq.map(x => x.o.lng+','+x.o.lat); pts.splice(2, 0, VIA.join(','));
+    fetch('https://router.project-osrm.org/route/v1/driving/' + pts.join(';') + '?overview=full&geometries=geojson')
       .then(r => r.ok ? r.json() : Promise.reject()).then(j => {
         if (my !== reqId || !j.routes || !j.routes[0]) return;
-        const R = j.routes[0], c = R.geometry.coordinates.map(p => [p[1], p[0]]);
-        // split the geometry by leg distances
-        const idx = [0]; let acc = 0, li = 0, target = R.legs[0].distance;
-        for (let i = 1; i < c.length && li < N - 1; i++){ acc += map.distance(c[i-1], c[i]); if (acc >= target){ idx.push(i); li++; target += R.legs[li].distance; } }
-        while (idx.length < N) idx.push(c.length - 1); idx.push(c.length - 1);
-        path = c; stopIdx = idx; drawRouteLine(c); reset();
+        road = roadFrom(j.routes[0].geometry.coordinates.map(p => [p[1], p[0]]));
+        if (mode === 'road'){ const S = statusAt(prog); path = road.path; stopIdx = road.idx; computeCum(); prog = progFrom(S); routeLine.setLatLngs(path); routeGlow.setLatLngs(path); place(prog); }
       }).catch(() => {});
   }
 
@@ -641,9 +659,51 @@
     const b = $('play'); b.querySelector('.ic').textContent = on ? '❚❚' : '▶'; b.querySelector('.lbl').textContent = on ? 'إيقاف' : 'تشغيل';
     const el = tEl(); if (el) el.classList.toggle('moving', on);
   }
-  function start(){ if (next > N) reset(); if (playing) return; playing = true; setPlayUI(true); requestAnimationFrame(frame); }
+  function start(){ if (next > N) reset(); if (playing) return; setMode('road'); playing = true; setPlayUI(true); requestAnimationFrame(frame); }
   function stop(){ playing = false; setPlayUI(false); }
-  function reset(){ stop(); prog = 0; dwell = 0; next = 1; legT = 0; last = null; computeCum(); place(0); }
+  function reset(){
+    stop(); prog = 0; dwell = 0; next = 1; legT = 0; last = null;
+    if (mode !== 'straight') setMode('straight'); else { computeCum(); place(0); }
+  }
+  const progFrom = S => cum[stopIdx[S.i-1]] + S.f * (cum[stopIdx[S.i]] - cum[stopIdx[S.i-1]]);
+  // point at fraction f of leg k of a view (by distance along that leg)
+  function legPoint(v, k, f){
+    const a = v.idx[k], b = v.idx[k+1]; let tot = 0; for (let i = a+1; i <= b; i++) tot += map.distance(v.path[i-1], v.path[i]);
+    let want = f * tot; for (let i = a+1; i <= b; i++){ const d = map.distance(v.path[i-1], v.path[i]); if (want <= d || i === b){ const t = d ? Math.min(1, want / d) : 0; return [v.path[i-1][0] + (v.path[i][0]-v.path[i-1][0])*t, v.path[i-1][1] + (v.path[i][1]-v.path[i-1][1])*t]; } want -= d; }
+    return v.path[b];
+  }
+  // switch between the square and the road, keeping the unit's place; the line morphs between the two shapes
+  function setMode(m){
+    if (!road || m === mode) return;
+    const S = statusAt(prog);
+    const fromLL = truck.getLatLng(); mode = m; setModeUI();
+    const v = m === 'road' ? road : straight;
+    path = v.path; stopIdx = v.idx; computeCum(); prog = progFrom(S);
+    // dense point set = road; its twin on the square sits at the same fraction of the same leg
+    const R = road.path, twin = R.map(() => null);
+    for (let k = 0; k < N; k++){
+      const a = road.idx[k], b = road.idx[k+1]; let tot = 0; const acc = [0];
+      for (let i = a+1; i <= b; i++){ tot += map.distance(R[i-1], R[i]); acc.push(tot); }
+      for (let i = a; i <= b; i++) twin[i] = legPoint(straight, k, tot ? acc[i-a] / tot : 0);
+    }
+    const toLL = posAt(prog), A = m === 'road' ? twin : R, B = m === 'road' ? R : twin;
+    cancelAnimationFrame(morphRaf);
+    if (reduce){ routeLine.setLatLngs(path); routeGlow.setLatLngs(path); place(prog); return; }
+    const t0 = performance.now(), dur = 850;
+    (function step(now){
+      const t = ease(Math.min(1, (now - t0) / dur));
+      const c = A.map((p, i) => [p[0] + (B[i][0]-p[0])*t, p[1] + (B[i][1]-p[1])*t]);
+      routeLine.setLatLngs(c); routeGlow.setLatLngs(c);
+      if (!playing) truck.setLatLng([fromLL.lat + (toLL[0]-fromLL.lat)*t, fromLL.lng + (toLL[1]-fromLL.lng)*t]);
+      if (t < 1) morphRaf = requestAnimationFrame(step);
+      else { routeLine.setLatLngs(path); routeGlow.setLatLngs(path); if (!playing) place(prog); }
+    })(t0);
+    showStatus(prog);
+  }
+  function setModeUI(){
+    document.querySelectorAll('#viewmode button').forEach(b => { const on = b.dataset.m === mode; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    const vm = $('viewmode'); if (vm) vm.dataset.mode = mode;
+  }
 
   /* status: where the unit is + km travelled */
   function statusAt(m){
@@ -700,7 +760,7 @@
     }
     return best;
   }
-  truck.on('dragstart', () => { stop(); dwell = 0; });
+  truck.on('dragstart', () => { stop(); dwell = 0; setMode('road'); });
   truck.on('drag', e => { const b_ = snap(e.target.getLatLng()); prog = b_.m; truck.setLatLng(b_.ll); face(prog); showStatus(prog); });
   truck.on('dragend', () => {
     const S = statusAt(prog);
@@ -713,6 +773,7 @@
   /* controls */
   $('play').onclick = () => playing ? stop() : start();
   $('reset').onclick = reset;
+  document.querySelectorAll('#viewmode button').forEach(b => b.onclick = () => { if (b.dataset.m === 'straight') stop(); setMode(b.dataset.m); });
   $('fit').onclick = () => fitAll(true);
   document.querySelectorAll('.speed button').forEach(b => b.onclick = () => {
     const old = speed; speed = +b.dataset.v; legT = legT * old / speed;
